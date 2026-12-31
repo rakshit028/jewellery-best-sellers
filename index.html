@@ -483,7 +483,7 @@ const back=s=>{
   if(s?.at){const e=document.getElementById(s.at[0]);if(e)scrollBy(0,e.getBoundingClientRect().top-s.at[1])}
   if(s?.ed)edit(...s.ed);
 };
-const boot=s=>fetch('products.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{start(d);back(s)}).catch(()=>{$('list').innerHTML='<p class="none">The product list didn’t load. Please reload the page.</p>'});
+const boot=s=>fetch('products.json?v=dc428568').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{start(d);back(s)}).catch(()=>{$('list').innerHTML='<p class="none">The product list didn’t load. Please reload the page.</p>'});
 hot?.ready?hot.ready(boot):boot(hot?.data);
 }
 </script>

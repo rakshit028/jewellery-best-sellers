@@ -103,27 +103,46 @@ output{font-weight:600;white-space:nowrap}
 .mine input{width:84px;height:44px;font:600 16px/1 Hind,"Noto Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 10px 0}
 .mine small{font-size:14px;color:var(--soft)}
 .mine button,.got button{height:44px;padding:2px 16px 0;border:1px solid var(--ink);border-radius:6px;background:var(--ink);color:var(--bg);font:600 16px/1 Hind,"Noto Sans",system-ui,sans-serif;cursor:pointer;white-space:nowrap}
-.mine #sl{flex:1 1 320px;width:auto;max-width:560px;font-weight:500;text-overflow:ellipsis}
-.mine #ss{color:var(--ink);font-weight:600}
-@media(max-width:679px){.mine small{flex-basis:100%}.mine #sb{flex:1 1 100%}}
-/* Gold is for marks that came in a share link. */
+#lm{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;font-weight:600}
+#ls{position:relative;padding-left:21px}
+#ls::before{content:"";position:absolute;left:0;top:.42em;width:12px;height:12px;border-radius:50%;background:var(--soft);opacity:.55}
+.lv #ls::before{background:light-dark(#14803c,#4cd07d);opacity:1}
+@media(prefers-reduced-motion:no-preference){.sd #ls::before{animation:sd .9s infinite alternate}}
+@keyframes sd{to{opacity:.25}}
+.mine #lm button{height:40px;padding:2px 0 0;border:0;background:none;color:var(--link);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.mine #sv{flex-basis:100%;color:var(--link);font-weight:600}
+@media(max-width:679px){.mine small{flex-basis:100%}}
+/* Gold is for marks that other people made. */
 .got{background:var(--gold);color:#2b0a1d;padding:16px var(--g) 15px;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}
 .got div{flex:1 1 340px}.got div+div{flex:0 1 auto;display:flex;flex-wrap:wrap;gap:8px}
 .got h2{font-size:clamp(24px,2.6vw,34px)}.got p{margin-top:4px;max-width:64ch}
 .got button{background:#2b0a1d;border-color:#2b0a1d;color:#fff}.got button+button{background:none;color:#2b0a1d}
+.got p button{height:auto;padding:4px 0 2px;border:0;background:none;color:inherit;font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:normal}
+.got form{flex-basis:100%;display:flex;flex-wrap:wrap;gap:10px;border-top:1px solid #2b0a1d55;padding-top:13px}
+.got form p{flex-basis:100%;margin:0;max-width:76ch;font-weight:500}
+.got input{flex:0 1 250px;min-width:0;height:44px;font:600 16px/1 Hind,"Noto Sans",system-ui,sans-serif;color:#2b0a1d;background:#fff;border:1px solid #2b0a1d;border-radius:6px;padding:2px 12px 0}
+.got input::placeholder{color:#6b4358;opacity:1}
+.tell{position:fixed;z-index:9;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom));margin:auto;width:min(580px,100% - 20px);display:grid;gap:8px;pointer-events:none}
+.tell>div{pointer-events:auto;display:flex;align-items:center;gap:8px;min-height:56px;padding:8px 4px 8px 16px;border-radius:8px;background:light-dark(#2b0a1d,#fcebf3);color:light-dark(#fff,#2b0a1d);font-weight:500;line-height:1.3;box-shadow:0 4px 22px #0006}
+.tell span{flex:1 1 0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere}
+.tell button{flex:none;height:40px;padding:2px 14px 0;border:0;border-radius:6px;background:var(--gold);color:#2b0a1d;font:600 16px/1 Hind,"Noto Sans",system-ui,sans-serif;cursor:pointer}
+.tell .q{width:40px;padding:0;background:none;color:inherit;font-size:24px;font-weight:400}
+.tell :focus-visible{outline-color:var(--gold)}
 .got :focus-visible{outline-color:#2b0a1d}
 </style>
 <div class="mine">
 <p>Tap the star to mark a piece, and write a note next to it. A number such as 3.2 is read as yuan and shown in rupees.</p>
 <label for="rt">¥1 = ₹<input id="rt" inputmode="decimal" autocomplete="off" aria-describedby="rd"></label>
 <small id="rd"></small>
-<small id="sv" role="status">Getting your marks and notes…</small>
-<button type="button" id="sb">Share my marks</button>
-<input id="sl" readonly hidden aria-label="Link with your marks">
-<small id="ss" role="status" hidden></small>
+<div id="lm"><span id="ls">Connecting…</span><button type="button" id="lc" hidden>Change name</button><button type="button" id="lx" hidden>Stop</button></div>
+<small id="sv" hidden>This browser isn’t letting the page save. Your marks will be gone when you close it.</small>
 </div>
-<div class="got" id="pb" hidden><div><h2 id="ph"></h2><p id="pp"></p></div><div><button type="button" id="pa">Show only these</button></div></div>
-<div class="got" id="got" hidden><div><h2 id="gh"></h2><p id="gp"></p></div><div><button type="button" id="ga">Only these</button><button type="button" id="gk">Add to mine</button><button type="button" id="gx">Remove</button></div></div>
+<div class="got" id="pb" hidden><div><h2 id="ph"></h2><p id="pp"></p></div><div><button type="button" id="pa">Show only these</button></div>
+<form id="lf" hidden><p id="lq"></p><input id="ln" maxlength="24" placeholder="Your name" aria-label="Your name" autocomplete="given-name" autocapitalize="words" enterkeyhint="go"><button id="lg">Go live</button><button type="button" id="lh" hidden></button></form></div>
+<div class="tell">
+<div id="ts" role="status" hidden><span id="tx"></span><button type="button" id="tg">Show</button><button type="button" id="tq" class="q" aria-label="Close">×</button></div>
+<div id="iv" hidden><span id="it"></span><button type="button" id="ig">Go live</button><button type="button" id="iq" class="q" aria-label="Close">×</button></div>
+</div>
 
 <style>
 .cat{background:var(--rani);color:#fff;padding:clamp(26px,3.4vw,46px) var(--g) clamp(20px,2.6vw,34px);display:flex;flex-wrap:wrap;gap:8px 32px;align-items:baseline;justify-content:space-between}
@@ -184,7 +203,7 @@ li a{display:flex;flex-direction:column;color:inherit;text-decoration:none}li:fi
 .nt{flex:1 1 0;padding:8px 6px 6px;text-align:left;overflow-wrap:anywhere}.nt:hover{text-decoration:underline;text-underline-offset:3px}
 .my .nt.has{background:var(--tint);color:var(--ink);padding:7px 9px 5px}.nt strong{display:block;font-weight:700}
 .fr{display:flex;gap:6px;margin-top:6px;padding:6px 8px 4px;border-radius:5px;background:var(--gold);color:#2b0a1d;font-size:14px;line-height:1.3;font-weight:500;overflow-wrap:anywhere}
-.fr strong{display:block;font-weight:700}
+.fr strong,.fr small{display:block;font-weight:700}.fr small{font-size:inherit;font-weight:600}
 .fr.st::before{content:"";flex:none;width:17px;height:17px;background:currentColor;-webkit-mask:var(--star) center/contain no-repeat;mask:var(--star) center/contain no-repeat;--star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l3 6.300 6.900.9-5 4.800 1.200 6.900-6.100-3.400-6.100 3.400 1.200-6.900-5-4.800 6.900-.9z'/%3E%3C/svg%3E")}
 .gv .ph{outline:3px solid var(--gold);outline-offset:1px}
 .ed .nt{display:none}
@@ -250,6 +269,8 @@ footer a{color:#ff9cc6}
 <article><h3>Prices and photos</h3>
 <p>Prices are the ones shown to shoppers in India, for the cheapest option of a product. The crossed-out price is the store’s own. “Middle price” means half of the 20 cost more and half cost less.</p>
 <p>Photos load straight from each brand’s own store, and photos and names belong to the brands. Where a product’s main photo is a portrait, another photo or a closer crop of the same product is shown.</p></article>
+<article><h3>Live marks</h3>
+<p>Stars, notes and names go through free public servers (Nostr relays), and everyone who opens this page can see them. Anyone can join in with a name. “Stop” takes your own marks off again.</p></article>
 <article><h3>26 brands not shown</h3>
 <p>No open store of their own: Zaveri Pearls, Priyaasi and Pipa Bella. Fida is ToniQ’s own label, and ToniQ is on this page.</p>
 <p>Not on Shopify: Jewelatoz, 20 Carat Jewellery, Viva Jewels, AccessHer, YouBella, Shining Diva, South India Jewels, Sudheer KT One Gram Gold, Ranika Jewellery, Velisse Jewells, Chidambaram Gold Covering, SFJ Chidambaram Gold Covering, Akriti Jewels, Tribe Amrapali, Altbabie, Last Night and Raabta by Rahul. Drip Project’s Shopify store is locked.</p>
@@ -277,12 +298,12 @@ const pic=(b,p,w)=>{const u=b.c+p[6];return `<img src="${esc(u+(u.includes('crop
 const secs=[],heads=[],num=(n,y)=>n+(+y===2?' site':' brand')+(n===1?'':'s');
 
 // ---- Marks, notes and China prices ----
-// One record for each piece, {m: marked, t: note}, under a key made of brand and product.
-// P holds the marks that everyone sees, from marks.json. S holds what this person added or changed, and wins on their screen.
-const S=new Map(),P=new Map(),CARD=new Map();
-const seen=k=>S.get(k)||P.get(k),keys=()=>[...new Set([...P.keys(),...S.keys()])].filter(k=>CARD.has(k)),eq=(a,b)=>!!a?.m===!!b?.m&&(a?.t||'')===(b?.t||'');
+// S holds the marks made on this device, {m: starred, t: note, s: when, in seconds}, under a key made of brand and product.
+// M is what this person sees as their own: S, and the marks from their other devices. W holds everybody else, {n: name, p: a Map like S}.
+const S=new Map(),M=new Map(),W=new Map(),FILE=new Map(),CARD=new Map(),BY=new Map(),DRAWN=new Map();
 const key=(s,h)=>{const k=s+':'+encodeURIComponent(h).replace(/%/g,'~');let n=7;for(const c of k)n=(n*31+c.charCodeAt(0))>>>0;return k.length>190?k.slice(0,170)+'~'+n.toString(36):k};
-let base=[14.06,'Market rate on 30 December 2026'],own=0,rate=base[0],keep=()=>{},cur=null;
+let base=[14.06,'Market rate on 30 December 2026'],own=0,rate=base[0],cur=null;
+let ME=null,LINK=null,first=0,ver=1,late=false,skew=0;
 const rup=v=>'₹'+v.toLocaleString('en-IN',{maximumFractionDigits:v<100?1:0}),yu=v=>v.toLocaleString('en-IN',{maximumFractionDigits:3});
 
 // Finds the China price in a note: 3.2 | 3.2 moq 50 | ¥3.2-4 | shop 12, 3.2 yuan. Counts, sizes and rupees are left alone.
@@ -306,103 +327,75 @@ const yuan=t=>{
 };
 const sum=(y,r=rate)=>`¥${yu(y.a)}${y.b?'–'+yu(y.b):''} = ${rup(y.a*r)}${y.b?'–'+rup(y.b*r).slice(1):''}`;
 
+// A page opened with ?room=name keeps to itself: its marks are saved and shown apart from the real ones. It is there for trying things out.
+const TRY=(new URLSearchParams(location.search).get('room')||'').replace(/[^\w-]/g,'').slice(0,24),LS='jewellery-best-sellers'+(TRY&&'@'+TRY);
+const keep=(k,v)=>{try{localStorage.setItem(LS+k,JSON.stringify(v));return true}catch{return false}},kept=k=>{try{return JSON.parse(localStorage.getItem(LS+k))}catch{return null}};
+const now=()=>Math.floor((Date.now()+skew)/1000),low=t=>t.trim().toLowerCase(),full=v=>!!v&&(v.m||!!v.t),live=()=>!!ME&&!ME.off,many=(n,one)=>`${n} ${one}${n===1?'':'s'}`;
+const tidy=(t,n)=>String(t||'').replace(/[\p{Cc}\u202A-\u202E\u2066-\u2069]/gu,' ').replace(/\s+/g,' ').trim().slice(0,n);
+const theirs=k=>{const a=[];for(const [id,w] of W){const v=w.p.get(k);if(full(v))a.push({id,n:w.n,m:v.m,t:v.t})}return a};
+const keys=()=>{const a=new Set(M.keys());for(const w of W.values())for(const k of w.p.keys())a.add(k);return [...a].filter(k=>CARD.has(k))};
+const words=k=>[M.get(k)?.t,...theirs(k).map(o=>o.n+' '+o.t)].join(' ').toLowerCase();
+
+// A piece shows this person's own star and note in its buttons, and everybody else's in gold boxes with their names.
 const paint=k=>{
   const li=CARD.get(k);if(!li)return;
-  const v=seen(k)||{},[mk,nt]=li.querySelector('.my').children,y=v.t&&yuan(v.t);
+  const v=M.get(k)||{},a=theirs(k),look=JSON.stringify([v.m,v.t,a,rate]);if(DRAWN.get(k)===look)return;DRAWN.set(k,look);
+  const box=li.querySelector('.my'),[mk,nt]=box.children,y=v.t&&yuan(v.t);
   mk.setAttribute('aria-pressed',!!v.m);li.classList.toggle('on',!!v.m);
   nt.classList.toggle('has',!!v.t);nt.textContent=y?y.rest:v.t||'¥ or note';
   if(y){const b=document.createElement('strong');b.textContent=sum(y);nt.prepend(b)}
+  for(const e of li.querySelectorAll('.fr'))e.remove();
+  li.classList.toggle('gv',a.length>0);
+  for(const o of a){
+    const d=document.createElement('div'),t=document.createElement('span'),z=o.t&&yuan(o.t),put=(tag,x)=>{const e=document.createElement(tag);e.textContent=x;t.append(e);return e};d.className=o.m?'fr st':'fr';
+    if(o.n)put('small',o.n);if(o.m)put('span',o.n?' starred. ':'Starred. ').className='v';
+    if(z){put('strong',sum(z));t.append(z.rest)}else t.append(o.t||(o.n?'':'Starred'));
+    d.append(t);box.before(d);
+  }
 };
-const has=(k,w)=>{if(w==='s')return G.has(k);const v=seen(k);return !!v&&(w==='a'?!!(v.m||v.t):w==='m'?!!v.m:w==='t'?!!v.t:!!(v.t&&yuan(v.t)))};
+const has=(k,w)=>{
+  const v=M.get(k);if(w==='i')return full(v);const a=theirs(k);if(w.startsWith('p:'))return a.some(o=>o.id===w.slice(2));
+  if(full(v))a.push(v);return w==='a'?a.length>0:w==='b'?a.length>1:a.some(o=>w==='m'?o.m:w==='t'?!!o.t:!!(o.t&&yuan(o.t)));
+};
+// The filter, the button at the top and the yellow bar all say how many pieces are marked, and by whom.
+let shown='';
+const mark=()=>[...M].filter(([k,v])=>CARD.has(k)&&full(v)).length;
 const tally=()=>{
-  const c=Object.fromEntries([['a','All marked'],['m','Starred'],['t','With a note'],['y','China price']].map(([w,name])=>{const n=keys().filter(k=>has(k,w)).length;$('my').querySelector(`[value=${w}]`).textContent=`${name} (${n})`;return [w,n]}));
-  const title=`${c.a} marked ${c.a===1?'piece':'pieces'}`,mineOnly=[...S].filter(([k,v])=>CARD.has(k)&&!eq(v,P.get(k))).length,n=mine().length;
-  $('pb').hidden=$('mb').hidden=!c.a;$('ph').textContent=title;$('mb').querySelector('b').textContent=title;
-  $('pp').textContent=`${c.m} starred, ${c.y} with a China price.${P.size&&mineOnly?` You made ${mineOnly} ${mineOnly===1?'change':'changes'} that only you can see so far.`:''}`;
-  $('sb').hidden=!n;$('sb').textContent=`Share my ${n} ${n===1?'mark':'marks'}`;
+  const all=keys(),n=w=>all.filter(k=>has(k,w)).length,count=n('a'),price=n('y'),mine=mark(),both=n('b'),old=n('p: file'),on=live();
+  const who=[...W].filter(([,w])=>w.n).map(([id,w])=>['p:'+id,w.n,n('p:'+id)]).filter(w=>w[2]).sort((a,b)=>b[2]-a[2]);
+  const opt=[['','Marks and notes'],['a',`All marked (${count})`],['m',`Starred (${n('m')})`],['t',`With a note (${n('t')})`],['y',`China price (${price})`]];
+  if(mine&&(who.length||old))opt.push(['i',on?`${ME.n}, you (${mine})`:`My marks (${mine})`]);for(const [v,t,c] of who)opt.push([v,`${t} (${c})`]);if(both)opt.push(['b',`Marked by more than one (${both})`]);
+  const my=$('my'),was=my.value,o=my.options;
+  if(o.length===opt.length&&opt.every(([v],i)=>o[i].value===v))opt.forEach(([,t],i)=>{if(o[i].text!==t)o[i].text=t});else{my.replaceChildren(...opt.map(([v,t])=>new Option(t,v)));my.value=was;if(my.selectedIndex<0)my.value=''}
+  const title=count===1?'1 marked piece':`${count} marked pieces`,ppl=[...(mine?[[on?ME.n:'you',mine,on?`${ME.n} (you)`:'You','i']]:[]),...who.map(([v,t,c])=>[t,c,t,v])].sort((a,b)=>b[1]-a[1]),few=ppl.length>4?[...ppl.slice(0,3).map(p=>p[0]),`${ppl.length-3} others`]:ppl.map(p=>p[0]);
+  $('pb').hidden=!count&&!on;$('mb').hidden=!count;$('ph').textContent=count?title:'No marked pieces yet';$('pa').hidden=!count;
+  $('mb').querySelector('b').textContent=title;$('mb').lastChild.textContent=who.length||on&&mine?'by '+new Intl.ListFormat('en-GB').format(few):'with stars and China prices';
+  // A name, or the pieces that more than one person marked, can be tapped to see just those.
+  const line=who.length||mine&&old||on?[...ppl.slice(0,9).flatMap((p,i)=>[i?', ':'',[p[3],`${p[2]} ${p[1]}`]]),ppl.length>9?`, ${ppl.length-9} more`:'',old?(ppl.length?', ':'')+`marked earlier ${old}`:'',`. ${price} with a China price.`,...(both?[' ',['b',`${both} marked by ${ppl.length+!!old===2?'both':'more than one'}`],'.']:[])]:[`${n('m')} starred, ${price} with a China price.`],same=JSON.stringify(line);
+  if(same!==shown){shown=same;$('pp').replaceChildren(...line.map(x=>{if(!Array.isArray(x))return x;const b=document.createElement('button');b.type='button';b.textContent=x[1];b.onclick=()=>only(x[0]);return b}))}
+  form();
 };
-const change=(k,v)=>{v.m||v.t||P.has(k)?S.set(k,{m:!!v.m,t:v.t||''}):S.delete(k);paint(k);tally();keep(k)};
+const save=()=>{const j={rate:own,v:ver,f:first,p:Object.fromEntries(S)};$('sv').hidden=keep('',j)||(keep('-live',[]),keep('',j))};
+const pull=()=>{const j=kept('');let n=0;if(j?.v===2){first=j.f||0;own=+j.rate||0;for(const [k,v] of Object.entries(j.p||{}))if((+v.s||1)>(S.get(k)?.s||0)){S.set(k,{m:!!v.m,t:String(v.t||''),s:+v.s||1});n++}}return n};
+const change=(k,v)=>{
+  if(pull())mix();
+  const o={m:!!v.m,t:v.t||'',s:Math.max(now(),(M.get(k)?.s||0)+1)};S.set(k,o);M.set(k,o);save();paint(k);tally();
+  if(live()){ME.dirty=1;keep('-me',ME);send()}
+};
 const showRate=()=>{
   rate=own||base[0];if(document.activeElement!==$('rt'))$('rt').value=rate;
   $('rd').textContent=own?`Your own rate. Clear the box to go back to ₹${base[0]}.`:base[1];
-  for(const k of keys())if(seen(k).t)paint(k);
-  if(G.size)gold();
-};
-
-// ---- Sharing marks ----
-// A share link holds the marks after the #, a part of the address that browsers never send to any server.
-// In it: how many pieces, the rate if it was typed in, a 5-letter code for each starred piece, then the pieces that have a note, and an end mark.
-const SITE='https://rakshit028.github.io/jewellery-best-sellers/',G=new Map();let grate=0,link='';
-const mine=()=>[...S].filter(([k,v])=>CARD.has(k)&&(v.m||v.t)&&!eq(v,P.get(k)));
-const code=k=>{
-  let a=0x1505,b=0x9e3779b9;for(const c of k){const n=c.charCodeAt(0);a=Math.imul(a^n,0x5bd1e995);b=Math.imul(b^n,0x1b873593);a^=a>>>13;b^=b>>>15}
-  a=Math.imul(a^b>>>16,0x85ebca6b)^b;a=(a^a>>>13)>>>0;let t='';for(let i=0;i<5;i++)t+='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'[a>>>i*6&63];return t;
-};
-const pack=()=>{
-  const M=mine(),notes=M.filter(([,v])=>v.t).map(([k,v])=>code(k)+(v.m?1:0)+v.t.replace(/\s+/g,' ')).join('\n');
-  const b=btoa(Array.from(new TextEncoder().encode(notes),c=>String.fromCharCode(c)).join('')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-  return `${M.length}.${String(own||0).replace('.','p')}.${M.filter(([,v])=>!v.t).map(([k])=>code(k)).join('')||0}.${b||0}.1`;
-};
-const unpack=raw=>{
-  try{
-    const [n,r,p,b,end]=raw.split('.'),M=new Map();
-    for(const c of p.match(/.{5}/g)||[])M.set(c,{m:true,t:''});
-    if(b!=='0')for(const l of new TextDecoder().decode(Uint8Array.from(atob(b.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))).split('\n'))M.set(l.slice(0,5),{m:l[5]==='1',t:l.slice(6,406)});
-    return end==='1'&&M.size&&M.size===+n?{M,rate:+r.replace('p','.')||0}:null;
-  }catch{return null}
-};
-// Shows what came in a link: a gold box under each piece, and a gold bar above the list.
-const gold=()=>{
-  for(const e of $('list').querySelectorAll('.fr'))e.remove();
-  for(const e of $('list').querySelectorAll('.gv'))e.classList.remove('gv');
-  for(const [k,v] of G){
-    const li=CARD.get(k),d=document.createElement('div'),who=document.createElement('span'),t=document.createElement('span'),y=v.t&&yuan(v.t);
-    d.className=v.m?'fr st':'fr';who.className='v';who.textContent=v.m&&v.t?'Shared with you, starred: ':'Shared with you: ';
-    if(y){const b=document.createElement('strong');b.textContent=sum(y,grate||rate);t.append(b,y.rest)}else t.textContent=v.t||'Starred';
-    d.append(who,t);li.classList.add('gv');li.querySelector('.my').before(d);
-  }
-};
-const drop=()=>{
-  G.clear();gold();link='';$('got').hidden=true;$('my').querySelector('[value=s]')?.remove();
-  try{localStorage.removeItem(LS+'-shared')}catch{}
-  if(location.hash.startsWith('#m='))history.replaceState(null,'',location.pathname+location.search);
-};
-const given=(raw,fresh)=>{
-  const g=unpack(raw);G.clear();link=raw;
-  const by=new Map(g?[...CARD.keys()].map(k=>[code(k),k]):[]);let lost=0;
-  if(g)for(const [c,v] of g.M){const k=by.get(c);if(k)G.set(k,v);else lost++}
-  grate=g?.rate||0;gold();
-  const n=G.size,same=n>0&&[...G].every(([k,v])=>{const o=seen(k);return o&&!!o.m===v.m&&(o.t||'').replace(/\s+/g,' ')===v.t}),st=[...G.values()].filter(v=>v.m).length,pr=[...G.values()].filter(v=>v.t&&yuan(v.t)).length;
-  // Everything in the link is on the page already: show it there, without a second box.
-  if(same){drop();if(fresh)marked();return}
-  $('gh').textContent=!g?'This link is incomplete':`${n} ${n===1?'piece':'pieces'} shared with you`;
-  $('gp').textContent=!g?'Part of it was cut off on the way. Ask for the link again.':`${st} starred, ${pr} with a China price. Each one has a gold box with the star and the note.${lost?` ${lost} more ${lost===1?'is':'are'} no longer on this page.`:''}`;
-  $('ga').hidden=!n;$('gk').hidden=!n;$('gx').textContent=g?'Remove':'Close';$('got').hidden=false;
-  $('my').querySelector('[value=s]')?.remove();if(n)$('my').add(new Option(`Shared with you (${n})`,'s'));
-  if(!fresh)return;
-  if(n)try{localStorage.setItem(LS+'-shared',raw)}catch{}
-  clear();if(n)only();$('got').scrollIntoView();
-};
-const only=()=>{clear();$('my').value='s';apply()},marked=()=>{clear();$('my').value='a';apply();$('pb').scrollIntoView()};
-// The ?v part changes every ten minutes, so the friend’s browser can’t open an older copy of the page that it kept.
-const share=async()=>{
-  cur?.close();const n=mine().length,say=t=>{$('ss').textContent=t;$('ss').hidden=false};
-  if(!n){$('sl').hidden=true;say('Nothing to share yet. Tap a star or write a rate first.');return}
-  const url=`${SITE}?v=${Math.floor(Date.now()/6e5).toString(36)}#m=${pack()}`,done='Link copied. Send it to your friend, and share again after you mark more. Anyone with the link can see these marks.';
-  $('sl').value=url;$('sl').hidden=false;
-  if(navigator.share&&matchMedia('(pointer:coarse)').matches)try{await navigator.share({text:`I marked ${n} ${n===1?'piece':'pieces'} on this jewellery page:`,url});say('Share again after you mark more. Anyone with the link can see these marks.');return}catch(e){if(e.name==='AbortError')return}
-  try{await navigator.clipboard.writeText(url);say(done)}
-  catch{$('sl').focus();$('sl').select();let ok=false;try{ok=document.execCommand('copy')}catch{}say(ok?done:'Copy this link and send it to your friend. Anyone with the link can see these marks.')}
+  for(const k of keys())paint(k);
 };
 
 // The note opens in place under the piece. It saves on a pause, on Enter and on leaving; Escape undoes.
 let press=false;for(const n of['pointerdown','pointerup','pointercancel'])addEventListener(n,()=>{press=n==='pointerdown'},true);
 const edit=(k,text)=>{
   const li=CARD.get(k);if(!li)return;cur?.close();
-  const box=li.querySelector('.my'),nt=box.children[1],f=document.createElement('textarea'),o=document.createElement('span'),old=seen(k)?.t||'';let wait;
+  const box=li.querySelector('.my'),nt=box.children[1],f=document.createElement('textarea'),o=document.createElement('span'),old=M.get(k)?.t||'';let wait;
   const show=()=>{const y=yuan(f.value);o.textContent=y?sum(y):f.value.trim()?'':'3.2 means ¥3.2'};
-  const store=()=>{clearTimeout(wait);const t=f.value.trim();if(t!==(seen(k)?.t||''))change(k,{...seen(k),t})};
-  const close=back=>{if(cur?.f!==f)return;cur=null;store();box.classList.remove('ed');f.remove();o.remove();paint(k);if(back)nt.focus({preventScroll:true})};
+  const store=()=>{clearTimeout(wait);const t=f.value.trim();if(t!==(M.get(k)?.t||''))change(k,{...M.get(k),t})};
+  const close=back=>{if(cur?.f!==f)return;cur=null;store();box.classList.remove('ed');f.remove();o.remove();paint(k);if(late){late=false;mix()}if(back)nt.focus({preventScroll:true})};
   f.value=text??old;f.maxLength=400;f.rows=2;f.autocomplete='off';f.enterKeyHint='done';f.setAttribute('aria-label',nt.getAttribute('aria-label'));o.className='eq';
   f.oninput=()=>{show();clearTimeout(wait);wait=setTimeout(store,900)};
   f.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();close(true)}else if(e.key==='Escape'){f.value=old;close(true)}};
@@ -412,55 +405,183 @@ const edit=(k,text)=>{
   box.append(f,o);box.classList.add('ed');cur={k,f,close,store};show();f.focus({preventScroll:text!=null});f.setSelectionRange(f.value.length,f.value.length);
 };
 
-// Where marks and notes are kept: the person's own private records when the page runs in Claude, otherwise this browser.
-const note=t=>{$('sv').textContent=t},open=()=>{$('list').classList.remove('off');tally()};
-const LS='jewellery-best-sellers',HERE=()=>P.size?'Everyone who opens this page sees these marks. What you add or change is saved in this browser only.':'Saved in this browser only. To show a friend, share the link.';
-const browser=()=>{
-  const read=()=>{let j={};try{j=JSON.parse(localStorage.getItem(LS))||{}}catch{}own=+j.rate||0;const old=[...S.keys()];S.clear();for(const [k,v] of Object.entries(j.p||{}))S.set(k,{m:!!v.m,t:String(v.t||'')});for(const k of new Set([...old,...S.keys()]))if(k!==cur?.k)paint(k);showRate();tally()};
-  read();
-  keep=()=>{try{localStorage.setItem(LS,JSON.stringify({rate:own,p:Object.fromEntries(S)}));note(HERE())}catch{note('This browser isn’t letting the page save. Your notes will be gone when you close it.')}};
-  addEventListener('storage',e=>{if(e.key===LS)read()});
-  note(HERE());open();if($('my').value)apply();
+// ---- Live ----
+// Everyone who is live keeps one signed, encrypted record with their name and marks on a few free public servers (Nostr relays).
+// A page that is open hears of a new record at once. Each server has a copy and so does every browser, so nothing is lost when one is down or forgets.
+const KIND=30078,ROOM='jbs-09e3661ab14ded81'+(TRY&&'-'+TRY),LOCK='BI+Leys/l65+94bGu2VaRxnc5/gsuoFMRQfAn3QeYnc=',RELAYS=['wss://nos.lol','wss://relay.primal.net','wss://nostr.mom','wss://offchain.pub','wss://relay.ditto.pub','wss://nostr.bitcoiner.social','wss://relay.nostr.net','wss://nostr.data.haus'];
+const DOCS=new Map(),UP=new Set(),T0=Date.now();let down=Date.now();
+const hex=u=>Array.from(u,b=>b.toString(16).padStart(2,'0')).join(''),un=h=>Uint8Array.from(h.match(/../g)||[],b=>parseInt(b,16)),utf=t=>new TextEncoder().encode(t);
+const b64=u=>{let t='';for(const b of u)t+=String.fromCharCode(b);return btoa(t)},ub=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0)),sha=async t=>new Uint8Array(await crypto.subtle.digest('SHA-256',utf(t)));
+let lock;const lk=()=>lock||=crypto.subtle.importKey('raw',ub(LOCK),'AES-GCM',false,['encrypt','decrypt']);
+const squeeze=async(u,Z)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new Z('deflate-raw'))).arrayBuffer());
+const seal=async o=>{
+  let u=utf(JSON.stringify(o));if(u.length>20000&&self.CompressionStream){const z=await squeeze(u,CompressionStream);u=new Uint8Array(z.length+1);u.set(z,1)}
+  const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await lk(),u)),a=new Uint8Array(12+c.length);a.set(iv);a.set(c,12);return b64(a);
 };
-const account=col=>{
-  const busy=new Map(),OK=P.size?'These marks are on the public page too. What you add or change here is saved to your Claude account only.':'Saved to your Claude account. Only you can see them. To show a friend, share the link.';let ready=false;
-  const slow=setTimeout(()=>note('Your marks and notes can’t be reached yet. Still trying…'),10000);
-  // One write at a time for each record. The latest state wins, and a failed write is tried again.
-  keep=async k=>{
-    if(busy.has(k)){busy.set(k,1);return}
-    busy.set(k,0);
-    for(let n=0;;){
-      const v=k==='rate'?own&&{v:own}:S.get(k),li=CARD.get(k);
-      try{
-        await(v?col.doc(k).set(li?{...v,piece:li.querySelector('a').title,brand:li.closest('section').querySelector('h4').textContent,at:new Date().toISOString()}:v):col.doc(k).delete());
-        n=0;if(!busy.get(k))break;busy.set(k,0);
-      }catch(e){
-        if(['invalid_argument','quota_exceeded','not_granted','capability_disabled'].includes(e?.code)){note('This couldn’t be saved here, so it will be gone when you close the page.');busy.delete(k);return}
-        note('Not saved yet. Trying again…');await new Promise(r=>setTimeout(r,Math.min(30000,1500*2**n++)));
+const unseal=async t=>{const a=ub(t);let u=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:a.slice(0,12)},await lk(),a.slice(12)));if(!u[0])u=await squeeze(u.slice(1),DecompressionStream);return JSON.parse(new TextDecoder().decode(u))};
+const idOf=e=>sha(JSON.stringify([0,e.pubkey,e.created_at,e.kind,e.tags,e.content]));
+const sign=async(kind,tags,content,at)=>{const e={pubkey:ME.pk,created_at:at,kind,tags,content},sk=un(ME.sk),id=await idOf(e);return{...e,id:hex(id),sig:hex(await SCHNORR.sign(id,sk))}};
+// Opens a record: checks the signature, then reads the name and the marks. Anything odd is dropped.
+const read=async e=>{
+  try{
+    if(e.kind!==KIND||!e.tags.some(t=>t[0]==='d'&&t[1]===ROOM)||e.content.length>150000||e.created_at>now()+900)return null;
+    const id=await idOf(e);if(hex(id)!==e.id||!await SCHNORR.verify(un(e.sig),id,un(e.pubkey)))return null;
+    const o=await unseal(e.content),p=new Map();
+    if(!o.x)for(const [c,v] of Object.entries(o.p||{})){const k=BY.get(c);if(k&&Array.isArray(v))p.set(k,{m:!!v[0],t:tidy(v[1],400),s:Math.min(+v[2]||1,now()+900)})}
+    return{ev:e,n:tidy(o.n,24)||'Friend',f:!!o.f,x:!!o.x,p};
+  }catch{return null}
+};
+// Safari doesn't hold the list still when something above it grows, so the page does it there.
+const still=f=>{
+  if(CSS.supports('overflow-anchor','auto'))return f();
+  const e=document.elementFromPoint(innerWidth/2,innerHeight/2)?.closest('li,section,.cat,.grp,.got,.mine'),a=e?.getBoundingClientRect().top;f();const d=e?.isConnected&&!e.hidden?e.getBoundingClientRect().top-a:0;if(d)scrollBy(0,d);
+};
+// Puts all records together. The same name on two devices is one person, and the latest change to a piece wins.
+const mix=()=>{
+  const before=keys(),add=(p,q)=>{for(const [k,v] of q)if(!p.has(k)||v.s>p.get(k).s)p.set(k,v)};let file=!first;M.clear();W.clear();add(M,S);
+  for(const [pk,d] of [...DOCS].sort((a,b)=>a[1].n.localeCompare(b[1].n)||(a[0]<b[0]?-1:1))){
+    if(d.f)file=false;if(d.x||pk===ME?.pk)continue;
+    const id=low(d.n);if(live()&&id===low(ME.n)){add(M,d.p);continue}
+    const w=W.get(id)||{n:d.n,p:new Map()};add(w.p,d.p);W.set(id,w);
+  }
+  if(file&&FILE.size)W.set(' file',{n:'',p:FILE});
+  // From an old link, only what nobody here has marked in the same way.
+  if(LINK){const p=new Map([...LINK].filter(([k,v])=>![M.get(k),...theirs(k)].some(o=>o&&o.m===v.m&&tidy(o.t,400)===v.t)));if(p.size)W.set(' link',{n:'From the link',p})}
+  const f=$('my').value;
+  still(()=>{for(const k of new Set([...before,...keys()]))if(k===cur?.k)late=true;else paint(k);tally();if(f){if(cur)late=true;else apply()}});
+};
+// Says what somebody else just did, with a way to get there.
+let gone;const tell=(text,go)=>{$('tx').textContent=text;$('ts').hidden=false;$('tg').onclick=()=>{$('ts').hidden=true;go()};clearTimeout(gone);gone=setTimeout(()=>{$('ts').hidden=true},9000)};
+const news=(d,was)=>{
+  const id=low(d.n),p=W.get(id)?.p;if(!p||!was&&Date.now()-T0<6000)return;
+  const a=[...p].filter(([k,v])=>{const o=was?.get(k);return CARD.has(k)&&full(v)&&(v.m&&!o?.m||v.t&&v.t!==o?.t)});if(!a.length)return;
+  if(a.length>1)return tell(was?`${d.n} marked ${a.length} more pieces`:`${d.n} is live with ${many(a.length,'marked piece')}`,()=>only('p:'+id));
+  const [k,v]=a[0],li=CARD.get(k),y=v.t&&yuan(v.t),rest=y?(sum(y)+' '+y.rest).trim():v.t,name=li.querySelector('.t').textContent;
+  tell(v.m&&!was?.get(k)?.m?`${d.n} starred ${name}${rest?': '+rest:''}`:`${d.n} on ${name}: ${rest}`,()=>{if(li.hidden||li.closest('section').hidden)clear();li.scrollIntoView({block:'center'})});
+};
+const hold=()=>{let n=0;keep('-live',[...DOCS.values()].map(d=>d.ev).filter(e=>(n+=e.content.length+600)<15e5))};
+const busy=new Set();
+const take=async e=>{
+  const old=()=>(DOCS.get(e.pubkey)?.ev.created_at||0)>=e.created_at,x=e.id+e.sig;if(old()||busy.has(x)||!DOCS.has(e.pubkey)&&DOCS.size>=200)return;busy.add(x);
+  const d=await read(e);busy.delete(x);if(!d||old())return;
+  const was=W.get(low(d.n))?.p;DOCS.set(e.pubkey,d);
+  if(e.pubkey===ME?.pk){let n=0;for(const [k,v] of d.p)if(v.s>(S.get(k)?.s||0)){S.set(k,v);n++}if(n)save()}
+  mix();if(!d.x)news(d,was);hold();heal();
+};
+// Gives a server a record that is newer than the one it has: this person's own at once, the others only if the server still lacks them after a while.
+const offer=(w,pk)=>{const d=DOCS.get(pk);if(d&&w.done&&w.readyState===1&&(w.have.get(pk)||0)<d.ev.created_at){w.have.set(pk,d.ev.created_at);w.send(JSON.stringify(['EVENT',d.ev]))}};
+let healing;const heal=()=>{clearTimeout(healing);healing=setTimeout(()=>{if(live())for(const w of UP)for(const pk of DOCS.keys())offer(w,pk)},20000)};
+let timer,last=0,sending=false,since=0;
+const flush=async()=>{
+  clearTimeout(timer);if(sending){timer=setTimeout(flush,200);return}
+  sending=true;last=Date.now();ME.dirty=ME.ok=0;
+  try{
+    ME.pk||=hex(SCHNORR.publicKey(un(ME.sk)));
+    const at=Math.max(now(),(DOCS.get(ME.pk)?.ev.created_at||0)+1),o={n:ME.n,p:{},...(first===1?{f:1}:{})};
+    if(ME.off)o.x=1;else for(const [k,v] of S)if(CARD.has(k))o.p[code(k)]=[v.m?1:0,v.t,v.s];
+    const d=await read(await sign(KIND,[['d',ROOM],['t',ROOM]],await seal(o),at));if(!d)throw 0;DOCS.set(ME.pk,d);hold();for(const w of UP){if(w.shut)w.prove();offer(w,ME.pk)}
+  }catch{ME.dirty=1;setTimeout(send,5000)}
+  sending=false;keep('-me',ME);state();
+};
+const send=()=>{since||=Date.now();clearTimeout(timer);timer=setTimeout(flush,Math.max(150,1200-(Date.now()-last)));state()};
+const state=()=>{
+  const on=live(),cut=!UP.size&&Date.now()-down>4000,wait=on&&(ME.dirty||!ME.ok),slow=wait&&since&&Date.now()-since>9000;if(!wait)since=0;
+  $('lm').className=UP.size?wait?'lv sd':'lv':'';
+  $('ls').textContent=(TRY&&'Test page. ')+(on?cut?`You’re live as ${ME.n}, but there is no connection right now. New marks are kept here and go out when it’s back.`:slow?`You’re live as ${ME.n}. The last marks haven’t gone out yet. Still trying…`:`You’re live as ${ME.n}. Everyone sees what you mark, the moment you mark it.`
+    :UP.size?'Live: new marks show up here by themselves.':cut?'No connection right now. These are the marks from your last visit.':'Connecting…');
+  $('lc').hidden=$('lx').hidden=!on;
+};
+const relay=url=>{
+  let ws,pause=700,t;
+  const open=()=>{
+    clearTimeout(t);if(ws&&ws.readyState<2)return;
+    try{ws=new WebSocket(url)}catch{return}
+    const w=ws,ask=(id,x)=>w.send(JSON.stringify(['REQ',id,{kinds:[KIND],'#t':[ROOM],...x}])),slow=setTimeout(()=>w.close(),12000);w.have=new Map();
+    w.prove=async()=>{w.shut=true;if(!ME?.pk||!w.ch||w.proved)return;w.proved=true;w.send(JSON.stringify(['AUTH',await sign(22242,[['relay',url],['challenge',w.ch]],'',now())]));setTimeout(()=>{if(w.readyState===1){w.have.clear();ask('m')}},900)};
+    w.check=ms=>{const at=w.at;ask('p',{limit:1});setTimeout(()=>{if(w.at===at)w.close()},ms)};
+    w.onopen=()=>{clearTimeout(slow);w.at=w.born=performance.now();UP.add(w);ask('m');state()};
+    w.onmessage=e=>{
+      w.at=performance.now();let m;try{m=JSON.parse(e.data)}catch{return}const mine=ME&&m[1]===DOCS.get(ME.pk)?.ev.id;
+      if(m[0]==='EVENT'){const x=m[2];if(typeof x?.pubkey==='string'){w.have.set(x.pubkey,Math.max(w.have.get(x.pubkey)||0,x.created_at));take(x)}}
+      else if(m[0]==='EOSE'){if(m[1]==='p')w.send('["CLOSE","p"]');else{w.done=true;if(ME)offer(w,ME.pk);heal()}}
+      else if(m[0]==='OK'){
+        if(m[2]){if(mine&&!ME.ok){ME.ok=1;keep('-me',ME);state()}}
+        else if(/^auth/.test(m[3]))w.prove();
+        else if(mine&&!/^(dup|repl|block|inval|pow|restr)/.test(m[3]))setTimeout(()=>{w.have.delete(ME.pk);offer(w,ME.pk)},12000);
       }
-    }
-    busy.delete(k);if(!busy.size)note(OK);
+      else if(m[0]==='AUTH')w.ch=m[1];
+      else if(m[0]==='CLOSED'&&m[1]==='m'&&/^auth/.test(m[2]))w.prove();
+    };
+    w.onclose=()=>{clearTimeout(slow);if(performance.now()-w.born>60000)pause=700;if(UP.delete(w)&&!UP.size)down=Date.now();state();t=setTimeout(open,pause*(.7+Math.random()*.6));pause=Math.min(60000,pause*1.8)};
   };
-  col.onSnapshot(s=>{
-    const now=new Map(s.docs.map(d=>[d.id,d.data()]));
-    if(!busy.has('rate')){const v=+now.get('rate')?.v||0;if(v!==own){own=v;showRate()}}
-    now.delete('rate');
-    for(const k of new Set([...S.keys(),...now.keys()])){
-      if(busy.has(k)||cur?.k===k)continue;
-      const a=now.get(k),b=S.get(k);if(!a===!b&&!a?.m===!b?.m&&(a?.t||'')===(b?.t||''))continue;
-      if(a)S.set(k,{m:!!a.m,t:String(a.t||'')});else S.delete(k);paint(k);
-    }
-    tally();
-    if(!s.metadata.fromCache&&!ready){ready=true;clearTimeout(slow);note(OK);open();if($('my').value)apply()}
-  },()=>{clearTimeout(slow);$('list').classList.add('off');note('Your marks and notes can’t be reached. Reload the page to try again.')});
+  open();return soon=>{if(ws?.readyState===1)ws.check(soon?4000:9000);else if(soon){pause=700;open()}};
+};
+const connect=async()=>{
+  ME=kept('-me');state();
+  for(let n=0;!self.SCHNORR;n++)try{await new Promise((ok,no)=>{const e=document.createElement('script');e.src='signatures.js?v=41594d18';e.onload=ok;e.onerror=no;document.head.append(e)})}catch{await new Promise(r=>setTimeout(r,Math.min(30000,2000*2**n)))}
+  for(const e of kept('-live')||[]){const d=await read(e);if(d)DOCS.set(e.pubkey,d)}
+  if(ME&&!ME.off)$('ln').value=ME.n;mix();state();setInterval(state,3000);if(ME&&(ME.dirty||!DOCS.has(ME.pk)))send();
+  const all=RELAYS.map(relay),wake=()=>{if(!document.hidden)for(const f of all)f(true)};
+  addEventListener('online',wake);document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake();else if(ME?.dirty)flush()});
+  setInterval(()=>{if(!document.hidden)for(const f of all)f()},30000);
+};
+
+// The name form in the yellow bar. ask: 'name' when changing the name, 'same' when that name is live already.
+let ask='',pick=true,inview=false,hush=false;try{hush=!!sessionStorage.getItem('hush')}catch{}
+const copies=()=>[...FILE].filter(([k,v])=>{const o=S.get(k);return o&&o.m===v.m&&tidy(o.t,400)===v.t}).map(([k])=>k);
+const form=()=>{
+  const on=live(),mine=mark(),w=ask==='same'&&W.get(low($('ln').value)),same=!on&&first===2?copies().length:0,its=mine===1?'Your mark is':`Your ${mine} marks are`;
+  $('lf').hidden=on?!ask:!mine;
+  const [q,yes,no]=w?[`${w.n} is live already, with ${many([...w.p].filter(([k,v])=>CARD.has(k)&&full(v)).length,'mark')}. Is that you?`,'Yes, that’s me','No, change the name']
+    :on?['Type your new name.','Save name','Cancel']
+    :same?[`${its} only on this device, and ${same} of them were on this page before. Type your name and choose which are yours. Everyone then sees them, and each new star or rate the moment you make it.`,`All ${mine} are mine`,`Only ${mine-same} are mine`]
+    :[`${its} only on this device. Type your name and go live: everyone then sees ${mine===1?'it':'them'}, and each new star or rate the moment you make it.`,'Go live',''];
+  $('lq').textContent=q;$('lg').textContent=yes;$('lh').textContent=no;$('lh').hidden=!no;$('ln').hidden=!!w;
+  $('iv').hidden=on||!mine||hush||inview;$('it').textContent=its+' only on this device.';
+};
+const step=yes=>{
+  const on=live();let n=tidy($('ln').value,24);
+  if(ask==='same'){n=W.get(low(n))?.n||n;ask=on?'name':'';if(!yes){tally();$('ln').focus();$('ln').select();return}}
+  else if(on&&!yes){ask='';tally();return}
+  else{
+    if(!n){$('ln').focus();return}
+    $('ln').value=n;if(!on)pick=yes;if(W.has(low(n))){ask='same';tally();$('lq').scrollIntoView({block:'nearest'});return}
+  }
+  ask='';$('ln').blur();
+  if(!on&&first===2){if(pick)first=1;else{first=0;for(const k of copies())S.delete(k)}}
+  ME||={sk:hex(crypto.getRandomValues(new Uint8Array(32)))};
+  Object.assign(ME,{n,off:0,dirty:1});keep('-me',ME);save();mix();send();
+};
+// A link from the earlier "Share my marks" button still opens: its marks show as one more person.
+const code=k=>{
+  let a=0x1505,b=0x9e3779b9;for(const c of k){const n=c.charCodeAt(0);a=Math.imul(a^n,0x5bd1e995);b=Math.imul(b^n,0x1b873593);a^=a>>>13;b^=b>>>15}
+  a=Math.imul(a^b>>>16,0x85ebca6b)^b;a=(a^a>>>13)>>>0;let t='';for(let i=0;i<5;i++)t+='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'[a>>>i*6&63];return t;
+};
+const given=raw=>{
+  try{
+    const [,,p,b]=raw.split('.'),L=new Map(),put=(c,m,t)=>{const k=BY.get(c);if(k)L.set(k,{m,t,s:1})};LINK=null;
+    for(const c of p.match(/.{5}/g)||[])put(c,true,'');
+    if(b!=='0')for(const l of new TextDecoder().decode(ub(b.replace(/-/g,'+').replace(/_/g,'/'))).split('\n'))put(l.slice(0,5),l[5]==='1',tidy(l.slice(6),400));
+    LINK=L.size?L:null;
+  }catch{}
+  mix();only('a');
+};
+const only=w=>{clear();$('my').value=w;apply();$('pb').scrollIntoView()},marked=()=>only('a');
+
+// What this device saved. Before marks went live, a change to a piece that the page already showed as marked was saved with the page's own note in it: only what the person added stays.
+// first: 1 when the marks that came with the page are this person's own, 2 when they may be, and the form then asks.
+const load=()=>{
+  const j=kept('')||{};own=+j.rate||0;for(const [k,v] of Object.entries(j.p||{}))S.set(k,{m:!!v.m,t:String(v.t||''),s:+v.s||1});
+  ver=j.v===2||FILE.size?2:1;if(j.v===2)first=j.f||0;
+  else if(S.size&&FILE.size){
+    const same=copies().length,more=[...S.values()].filter(full).length-same;first=same<FILE.size*.6?0:more<8?1:2;
+    if(!first)for(const [k,v] of FILE){const o=S.get(k);if(!o)continue;if(tidy(o.t,400)===v.t)o.t='';if(!full(o))S.delete(k)}
+    save();
+  }
+  try{localStorage.removeItem(LS+'-shared')}catch{}
 };
 // The day's rate, from the European Central Bank by way of frankfurter.dev. If it doesn't answer, the rate above stays.
 const today=()=>fetch('https://api.frankfurter.dev/v1/latest?base=CNY&symbols=INR').then(r=>r.json()).then(j=>{const v=Math.round(j.rates.INR*100)/100;if(v>5&&v<50){base=[v,'Market rate on '+new Date(j.date+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})];showRate()}}).catch(()=>{});
-const connect=async()=>{
-  const use=window.claude?.use;if(!use)return browser();
-  const [db,user]=await Promise.all([use('db'),use('user')]).catch(()=>[]),id=db&&user?await user.id():null;
-  id?account(db.collection('data/users/'+id)):browser();
-};
 
 const card=(b,p,i)=>{
   const [t,h,v,was,stock]=p;
@@ -521,23 +642,23 @@ const start=(d,marks)=>{
   }
   const all=secs.flatMap(s=>s.items);
   for(const i of all)CARD.set(i.k,i.li);
-  for(const [k,[m,t]] of Object.entries(marks?.p||{})){P.set(k,{m:!!m,t:String(t||'')});paint(k)}
-  if(P.size)tally();
+  for(const k of CARD.keys())BY.set(code(k),k);
+  for(const [k,[m,t]] of Object.entries(marks?.p||{}))FILE.set(k,{m:!!m,t:tidy(t,400),s:1});
+  load();mix();$('list').classList.remove('off');
   $('ty').insertAdjacentHTML('beforeend',Object.entries(TYPES).map(([k,v])=>`<option value="${k}">${v} (${all.filter(i=>i.type===k).length})</option>`).join(''));
   $('go').insertAdjacentHTML('beforeend',CATS.map(([y,,name])=>`<optgroup label="${name}">${d.filter(b=>b.y===y).sort((a,b)=>a.n.localeCompare(b.n)).map(b=>`<option value="${esc(b.s)}">${esc(b.n)}</option>`).join('')}</optgroup>`).join(''));
   showRate();connect();today();
-  if(!location.hash.startsWith('#m='))try{const old=localStorage.getItem(LS+'-shared');if(old)given(old)}catch{}
   jump();
 };
 
 const apply=()=>{
-  const words=$('q').value.toLowerCase().split(/\s+/).filter(Boolean),type=$('ty').value,[lo,hi]=($('pr').value||'0-1e9').split('-').map(Number),stock=$('st').checked,cat=$('ca').value,my=$('my').value;
-  const on=!!(words.length||type||$('pr').value||stock||my);
+  const find=$('q').value.toLowerCase().split(/\s+/).filter(Boolean),type=$('ty').value,[lo,hi]=($('pr').value||'0-1e9').split('-').map(Number),stock=$('st').checked,cat=$('ca').value,my=$('my').value;
+  const on=!!(find.length||type||$('pr').value||stock||my);
   let count=0,brands=0;
   for(const s of secs){
     let hit=0;
     for(const i of s.items){
-      const ok=(!cat||s.y===cat||cat==='2w'&&s.w===1)&&(!type||i.type===type)&&(!$('pr').value||i.price>0&&i.price>=lo&&i.price<hi)&&(!stock||i.stock)&&(!my||has(i.k,my))&&words.every(w=>i.text.includes(w)||((seen(i.k)?.t||'')+' '+(G.get(i.k)?.t||'')).toLowerCase().includes(w));
+      const ok=(!cat||s.y===cat||cat==='2w'&&s.w===1)&&(!type||i.type===type)&&(!$('pr').value||i.price>0&&i.price>=lo&&i.price<hi)&&(!stock||i.stock)&&(!my||has(i.k,my))&&(!find.length||find.every((w=>x=>w.includes(x))(i.text+' '+words(i.k))));
       i.li.hidden=!ok;if(ok)hit++;
     }
     s.e.hidden=!hit;count+=hit;if(hit)brands++;
@@ -545,8 +666,8 @@ const apply=()=>{
   for(const h of heads){const v=h.secs.filter(s=>!s.e.hidden).length;h.e.hidden=!v;h.e.querySelector('span').textContent=num(v,h.secs[0].y);if(h.more)h.more.hidden=!v||on}
   $('list').classList.toggle('f',on);
   $('x').hidden=!on&&!cat;$('none').hidden=!!count;
-  $('list').classList.toggle('k',!!my);$('pa').textContent=my==='a'?'Show all products':'Show only these';$('ga').textContent=my==='s'?'Show all':'Only these';
-  $('none').firstElementChild.textContent=my&&my!=='s'&&!keys().some(k=>has(k,my))?'Nothing here yet. Mark a piece or write a note under it, and it will show up here.':'No best seller matches all of that.';
+  $('list').classList.toggle('k',!!my);$('pa').textContent=my?'Show all products':'Show only these';
+  $('none').firstElementChild.textContent=my&&!keys().some(k=>has(k,my))?'Nothing here yet. Mark a piece or write a note under it, and it will show up here.':'No best seller matches all of that.';
   $('n').textContent=on||cat?`${count.toLocaleString('en-IN')} from ${brands} ${brands===1?'brand':'brands'}`:`${count.toLocaleString('en-IN')} products`;
 };
 const clear=()=>{$('q').value='';$('ca').value='';$('ty').value='';$('pr').value='';$('my').value='';$('st').checked=false;apply()};
@@ -556,23 +677,28 @@ const show=id=>{
   if(c){clear();$('ca').value=c[0];apply();$(id).scrollIntoView();return}
   const e=id&&document.getElementById(id);if(!e||e.tagName!=='SECTION')return;if(e.hidden)clear();e.scrollIntoView();
 };
-const jump=()=>{const h=location.hash;if(!h.startsWith('#m='))show(h.slice(1));else if(h.slice(3)!==link||$('my').value!=='s')given(h.slice(3),true)};
+const jump=()=>{const h=location.hash;if(!h.startsWith('#m='))show(h.slice(1));else given(h.slice(3))};
 
 $('q').addEventListener('input',apply);
 for(const i of['ca','ty','pr','my','st'])$(i).addEventListener('change',apply);
 $('list').addEventListener('click',e=>{
   const b=e.target.closest('.my button');if(!b)return;const k=b.closest('li').dataset.k;
-  if(b.className==='mk'){const v=seen(k)||{};change(k,{...v,m:!v.m})}else edit(k);
+  if(b.className==='mk'){const v=M.get(k)||{};change(k,{...v,m:!v.m})}else edit(k);
 });
-$('rt').addEventListener('input',e=>{const v=+e.target.value.replace(',','.');if(v>0){rate=v;for(const k of keys())if(seen(k).t)paint(k)}});
-$('rt').addEventListener('change',e=>{const v=+e.target.value.replace(',','.')||0;own=v>0&&v!==base[0]?v:0;keep('rate');e.target.value=own||base[0];showRate()});
+$('rt').addEventListener('input',e=>{const v=+e.target.value.replace(',','.');if(v>0){rate=v;for(const k of keys())paint(k)}});
+$('rt').addEventListener('change',e=>{const v=+e.target.value.replace(',','.')||0;own=v>0&&v!==base[0]?v:0;save();e.target.value=own||base[0];showRate()});
 $('rt').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)cur?.store()});
-$('pa').addEventListener('click',()=>{if($('my').value==='a'){clear();$('pb').scrollIntoView()}else marked()});
-$('sb').addEventListener('click',share);$('sl').addEventListener('focus',e=>e.target.select());
-$('ga').addEventListener('click',()=>{if($('my').value==='s')clear();else only();$('got').scrollIntoView()});
-$('gk').addEventListener('click',()=>{for(const [k,v] of [...G]){const o=seen(k)||{};change(k,{m:o.m||v.m,t:o.t||v.t})}const n=G.size;drop();clear();$('my').value='a';apply();$('ss').textContent=`${n} ${n===1?'piece':'pieces'} added to your marks.`;$('ss').hidden=false});
-$('gx').addEventListener('click',()=>{const f=$('my').value==='s';drop();if(f)clear()});
+$('pa').addEventListener('click',()=>{if($('my').value){clear();$('pb').scrollIntoView()}else marked()});
+$('lf').addEventListener('submit',e=>{e.preventDefault();step(true)});$('lh').addEventListener('click',()=>step(false));
+$('lc').addEventListener('click',()=>{ask='name';$('ln').value=ME.n;tally();$('pb').scrollIntoView();$('ln').focus({preventScroll:true});$('ln').select()});
+$('lx').addEventListener('click',()=>{ask='';Object.assign(ME,{off:1,dirty:1});keep('-me',ME);mix();send()});
+$('ig').addEventListener('click',()=>{$('pb').scrollIntoView();$('ln').focus({preventScroll:true})});
+$('iq').addEventListener('click',()=>{hush=true;$('iv').hidden=true;try{sessionStorage.setItem('hush',1)}catch{}});
+$('tq').addEventListener('click',()=>{$('ts').hidden=true});
+new IntersectionObserver(e=>{inview=e[e.length-1].isIntersecting;form()}).observe($('lf'));
+// Another tab of this browser saved something.
+addEventListener('storage',e=>{if(e.key===LS){if(pull())mix();showRate()}else if(e.key===LS+'-me'){ME=kept('-me');mix();state()}});
 $('x').addEventListener('click',clear);$('x2').addEventListener('click',clear);
 // Each brand has its own link, such as #rubans.
 const visit=id=>{if(location.hash.slice(1)===id)show(id);else location.hash=id};
@@ -591,8 +717,8 @@ const back=s=>{
   if(s?.ed)edit(...s.ed);
 };
 // marks.json is asked for afresh each time, so new marks show at once. Without it, the page still works.
-const V='e859c08f',older=v=>{try{if(!v||v===V||sessionStorage.getItem('newest')===v)return false;sessionStorage.setItem('newest',v);location.reload();return true}catch{return false}};
-const boot=s=>Promise.all([fetch('products.json?v=dc428568').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),fetch('marks.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null)]).then(([d,marks])=>{if(older(marks?.v))return;start(d,marks);back(s)}).catch(()=>{$('list').innerHTML='<p class="none">The product list didn’t load. Please reload the page.</p>'});
+const V='ea6f0ef4',older=v=>{try{if(!v||v===V||sessionStorage.getItem('newest')===v)return false;sessionStorage.setItem('newest',v);location.reload();return true}catch{return false}};
+const boot=s=>Promise.all([fetch('products.json?v=dc428568').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),fetch('marks.json',{cache:'no-cache'}).then(r=>{const d=Date.parse(r.headers.get('date'))-Date.now();if(Math.abs(d)>120000)skew=d;return r.json()}).catch(()=>null)]).then(([d,marks])=>{if(older(marks?.v))return;start(d,marks);back(s)}).catch(()=>{$('list').innerHTML='<p class="none">The product list didn’t load. Please reload the page.</p>'});
 hot?.ready?hot.ready(boot):boot(hot?.data);
 }
 </script>

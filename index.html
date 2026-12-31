@@ -43,6 +43,7 @@ p{margin:0}a{color:var(--link);text-underline-offset:3px}
 .say p:last-child{font-size:15px}
 .cats{display:flex;flex-wrap:wrap;gap:8px;max-width:560px}
 .cats a{flex:1 1 150px;padding:10px 12px 7px;border-radius:6px;border:2px solid #fff;color:#fff;text-decoration:none;font-size:15px;line-height:1.25}
+.cats #mb{flex:1 1 100%}
 .cats b{display:block;font-size:17px;font-weight:600;white-space:nowrap}
 .cats a:first-child{background:var(--gold);border-color:var(--gold);color:#2b0a1d}
 .cats a:hover b{text-decoration:underline;text-underline-offset:3px}
@@ -59,7 +60,7 @@ p{margin:0}a{color:var(--link);text-underline-offset:3px}
 <div class="say">
 <h1>What 155 Indian jewellery brands sell&nbsp;most</h1>
 <p>The 20 best sellers from each brand’s own store, in the order Shopify ranks them. Choose any photo to open the product.</p>
-<div class="cats"><a href="#different"><b>A little different</b>59 brands</a><a href="#classic"><b>Classic, everyday</b>68 brands</a><a href="#wholesale"><b>Wholesale</b>28 sites</a></div>
+<div class="cats"><a href="#marked" id="mb" hidden><b></b>with stars and China prices</a><a href="#different"><b>A little different</b>59 brands</a><a href="#classic"><b>Classic, everyday</b>68 brands</a><a href="#wholesale"><b>Wholesale</b>28 sites</a></div>
 <p>All of it was checked with Shopify on 31 December 2026. Brands that couldn’t be checked aren’t shown.</p>
 </div>
 </div></header>
@@ -88,7 +89,7 @@ output{font-weight:600;white-space:nowrap}
 <select id="ca" aria-label="Category"><option value="">All brands</option><option value="1">A little different</option><option value="0">Classic and everyday</option><option value="2">Wholesale</option><option value="2w">Wholesale only, no retail</option></select>
 <select id="ty" aria-label="Type of product"><option value="">All types</option></select>
 <select id="pr" aria-label="Price"><option value="">Any price</option><option value="0-500">Under ₹500</option><option value="500-1000">₹500 to ₹999</option><option value="1000-2000">₹1,000 to ₹1,999</option><option value="2000-1e9">₹2,000 and above</option></select>
-<select id="my" aria-label="Your marks and notes"><option value="">Marks and notes</option><option value="m">Marked</option><option value="t">With a note</option><option value="y">China price</option></select>
+<select id="my" aria-label="Your marks and notes"><option value="">Marks and notes</option><option value="a">All marked</option><option value="m">Marked</option><option value="t">With a note</option><option value="y">China price</option></select>
 <label><input id="st" type="checkbox">In stock</label>
 <button id="x" type="button" hidden>Clear</button>
 <output id="n" aria-live="polite">3,100 products</output>
@@ -121,6 +122,7 @@ output{font-weight:600;white-space:nowrap}
 <input id="sl" readonly hidden aria-label="Link with your marks">
 <small id="ss" role="status" hidden></small>
 </div>
+<div class="got" id="pb" hidden><div><h2 id="ph"></h2><p id="pp"></p></div><div><button type="button" id="pa">Show only these</button></div></div>
 <div class="got" id="got" hidden><div><h2 id="gh"></h2><p id="gp"></p></div><div><button type="button" id="ga">Only these</button><button type="button" id="gk">Add to mine</button><button type="button" id="gx">Remove</button></div></div>
 
 <style>
@@ -276,7 +278,9 @@ const secs=[],heads=[],num=(n,y)=>n+(+y===2?' site':' brand')+(n===1?'':'s');
 
 // ---- Marks, notes and China prices ----
 // One record for each piece, {m: marked, t: note}, under a key made of brand and product.
-const S=new Map(),CARD=new Map();
+// P holds the marks that everyone sees, from marks.json. S holds what this person added or changed, and wins on their screen.
+const S=new Map(),P=new Map(),CARD=new Map();
+const seen=k=>S.get(k)||P.get(k),keys=()=>[...new Set([...P.keys(),...S.keys()])].filter(k=>CARD.has(k)),eq=(a,b)=>!!a?.m===!!b?.m&&(a?.t||'')===(b?.t||'');
 const key=(s,h)=>{const k=s+':'+encodeURIComponent(h).replace(/%/g,'~');let n=7;for(const c of k)n=(n*31+c.charCodeAt(0))>>>0;return k.length>190?k.slice(0,170)+'~'+n.toString(36):k};
 let base=[14.06,'Market rate on 30 December 2026'],own=0,rate=base[0],keep=()=>{},cur=null;
 const rup=v=>'₹'+v.toLocaleString('en-IN',{maximumFractionDigits:v<100?1:0}),yu=v=>v.toLocaleString('en-IN',{maximumFractionDigits:3});
@@ -304,18 +308,24 @@ const sum=(y,r=rate)=>`¥${yu(y.a)}${y.b?'–'+yu(y.b):''} = ${rup(y.a*r)}${y.b?
 
 const paint=k=>{
   const li=CARD.get(k);if(!li)return;
-  const v=S.get(k)||{},[mk,nt]=li.querySelector('.my').children,y=v.t&&yuan(v.t);
+  const v=seen(k)||{},[mk,nt]=li.querySelector('.my').children,y=v.t&&yuan(v.t);
   mk.setAttribute('aria-pressed',!!v.m);li.classList.toggle('on',!!v.m);
   nt.classList.toggle('has',!!v.t);nt.textContent=y?y.rest:v.t||'¥ or note';
   if(y){const b=document.createElement('strong');b.textContent=sum(y);nt.prepend(b)}
 };
-const has=(k,w)=>{if(w==='s')return G.has(k);const v=S.get(k);return !!v&&(w==='m'?!!v.m:w==='t'?!!v.t:!!(v.t&&yuan(v.t)))};
-const tally=()=>{for(const [w,name] of[['m','Marked'],['t','With a note'],['y','China price']])$('my').querySelector(`[value=${w}]`).textContent=`${name} (${[...S.keys()].filter(k=>CARD.has(k)&&has(k,w)).length})`;const n=mine().length;$('sb').textContent=n?`Share my ${n} ${n===1?'mark':'marks'}`:'Share my marks'};
-const change=(k,v)=>{v.m||v.t?S.set(k,{m:!!v.m,t:v.t||''}):S.delete(k);paint(k);tally();keep(k)};
+const has=(k,w)=>{if(w==='s')return G.has(k);const v=seen(k);return !!v&&(w==='a'?!!(v.m||v.t):w==='m'?!!v.m:w==='t'?!!v.t:!!(v.t&&yuan(v.t)))};
+const tally=()=>{
+  const c=Object.fromEntries([['a','All marked'],['m','Starred'],['t','With a note'],['y','China price']].map(([w,name])=>{const n=keys().filter(k=>has(k,w)).length;$('my').querySelector(`[value=${w}]`).textContent=`${name} (${n})`;return [w,n]}));
+  const title=`${c.a} marked ${c.a===1?'piece':'pieces'}`,mineOnly=[...S].filter(([k,v])=>CARD.has(k)&&!eq(v,P.get(k))).length,n=mine().length;
+  $('pb').hidden=$('mb').hidden=!c.a;$('ph').textContent=title;$('mb').querySelector('b').textContent=title;
+  $('pp').textContent=`${c.m} starred, ${c.y} with a China price.${P.size&&mineOnly?` You made ${mineOnly} ${mineOnly===1?'change':'changes'} that only you can see so far.`:''}`;
+  $('sb').hidden=!n;$('sb').textContent=`Share my ${n} ${n===1?'mark':'marks'}`;
+};
+const change=(k,v)=>{v.m||v.t||P.has(k)?S.set(k,{m:!!v.m,t:v.t||''}):S.delete(k);paint(k);tally();keep(k)};
 const showRate=()=>{
   rate=own||base[0];if(document.activeElement!==$('rt'))$('rt').value=rate;
   $('rd').textContent=own?`Your own rate. Clear the box to go back to ₹${base[0]}.`:base[1];
-  for(const [k,v] of S)if(v.t)paint(k);
+  for(const k of keys())if(seen(k).t)paint(k);
   if(G.size)gold();
 };
 
@@ -323,7 +333,7 @@ const showRate=()=>{
 // A share link holds the marks after the #, a part of the address that browsers never send to any server.
 // In it: how many pieces, the rate if it was typed in, a 5-letter code for each starred piece, then the pieces that have a note, and an end mark.
 const SITE='https://rakshit028.github.io/jewellery-best-sellers/',G=new Map();let grate=0,link='';
-const mine=()=>[...S].filter(([k])=>CARD.has(k));
+const mine=()=>[...S].filter(([k,v])=>CARD.has(k)&&(v.m||v.t)&&!eq(v,P.get(k)));
 const code=k=>{
   let a=0x1505,b=0x9e3779b9;for(const c of k){const n=c.charCodeAt(0);a=Math.imul(a^n,0x5bd1e995);b=Math.imul(b^n,0x1b873593);a^=a>>>13;b^=b>>>15}
   a=Math.imul(a^b>>>16,0x85ebca6b)^b;a=(a^a>>>13)>>>0;let t='';for(let i=0;i<5;i++)t+='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'[a>>>i*6&63];return t;
@@ -362,16 +372,18 @@ const given=(raw,fresh)=>{
   const by=new Map(g?[...CARD.keys()].map(k=>[code(k),k]):[]);let lost=0;
   if(g)for(const [c,v] of g.M){const k=by.get(c);if(k)G.set(k,v);else lost++}
   grate=g?.rate||0;gold();
-  const n=G.size,same=n>0&&[...G].every(([k,v])=>{const o=S.get(k);return o&&!!o.m===v.m&&(o.t||'').replace(/\s+/g,' ')===v.t}),st=[...G.values()].filter(v=>v.m).length,pr=[...G.values()].filter(v=>v.t&&yuan(v.t)).length;
-  $('gh').textContent=!g?'This link is incomplete':same?`${n} ${n===1?'piece':'pieces'} in this link`:`${n} ${n===1?'piece':'pieces'} shared with you`;
-  $('gp').textContent=!g?'Part of it was cut off on the way. Ask for the link again.':`${st} starred, ${pr} with a China price. ${same?'They match your own marks, and whoever opens this link sees them like this.':'Each one has a gold box with the star and the note.'}${lost?` ${lost} more ${lost===1?'is':'are'} no longer on this page.`:''}`;
-  $('ga').hidden=!n;$('gk').hidden=!n||same;$('gx').textContent=!g||same?'Close':'Remove';$('got').hidden=false;
+  const n=G.size,same=n>0&&[...G].every(([k,v])=>{const o=seen(k);return o&&!!o.m===v.m&&(o.t||'').replace(/\s+/g,' ')===v.t}),st=[...G.values()].filter(v=>v.m).length,pr=[...G.values()].filter(v=>v.t&&yuan(v.t)).length;
+  // Everything in the link is on the page already: show it there, without a second box.
+  if(same){drop();if(fresh)marked();return}
+  $('gh').textContent=!g?'This link is incomplete':`${n} ${n===1?'piece':'pieces'} shared with you`;
+  $('gp').textContent=!g?'Part of it was cut off on the way. Ask for the link again.':`${st} starred, ${pr} with a China price. Each one has a gold box with the star and the note.${lost?` ${lost} more ${lost===1?'is':'are'} no longer on this page.`:''}`;
+  $('ga').hidden=!n;$('gk').hidden=!n;$('gx').textContent=g?'Remove':'Close';$('got').hidden=false;
   $('my').querySelector('[value=s]')?.remove();if(n)$('my').add(new Option(`Shared with you (${n})`,'s'));
   if(!fresh)return;
-  if(n&&!same)try{localStorage.setItem(LS+'-shared',raw)}catch{}
+  if(n)try{localStorage.setItem(LS+'-shared',raw)}catch{}
   clear();if(n)only();$('got').scrollIntoView();
 };
-const only=()=>{clear();$('my').value='s';apply()};
+const only=()=>{clear();$('my').value='s';apply()},marked=()=>{clear();$('my').value='a';apply();$('pb').scrollIntoView()};
 // The ?v part changes every ten minutes, so the friend’s browser can’t open an older copy of the page that it kept.
 const share=async()=>{
   cur?.close();const n=mine().length,say=t=>{$('ss').textContent=t;$('ss').hidden=false};
@@ -387,9 +399,9 @@ const share=async()=>{
 let press=false;for(const n of['pointerdown','pointerup','pointercancel'])addEventListener(n,()=>{press=n==='pointerdown'},true);
 const edit=(k,text)=>{
   const li=CARD.get(k);if(!li)return;cur?.close();
-  const box=li.querySelector('.my'),nt=box.children[1],f=document.createElement('textarea'),o=document.createElement('span'),old=S.get(k)?.t||'';let wait;
+  const box=li.querySelector('.my'),nt=box.children[1],f=document.createElement('textarea'),o=document.createElement('span'),old=seen(k)?.t||'';let wait;
   const show=()=>{const y=yuan(f.value);o.textContent=y?sum(y):f.value.trim()?'':'3.2 means ¥3.2'};
-  const store=()=>{clearTimeout(wait);const t=f.value.trim();if(t!==(S.get(k)?.t||''))change(k,{...S.get(k),t})};
+  const store=()=>{clearTimeout(wait);const t=f.value.trim();if(t!==(seen(k)?.t||''))change(k,{...seen(k),t})};
   const close=back=>{if(cur?.f!==f)return;cur=null;store();box.classList.remove('ed');f.remove();o.remove();paint(k);if(back)nt.focus({preventScroll:true})};
   f.value=text??old;f.maxLength=400;f.rows=2;f.autocomplete='off';f.enterKeyHint='done';f.setAttribute('aria-label',nt.getAttribute('aria-label'));o.className='eq';
   f.oninput=()=>{show();clearTimeout(wait);wait=setTimeout(store,900)};
@@ -402,16 +414,16 @@ const edit=(k,text)=>{
 
 // Where marks and notes are kept: the person's own private records when the page runs in Claude, otherwise this browser.
 const note=t=>{$('sv').textContent=t},open=()=>{$('list').classList.remove('off');tally()};
-const LS='jewellery-best-sellers',HERE='Saved in this browser only. To show a friend, share the link.';
+const LS='jewellery-best-sellers',HERE=()=>P.size?'Everyone who opens this page sees these marks. What you add or change is saved in this browser only.':'Saved in this browser only. To show a friend, share the link.';
 const browser=()=>{
   const read=()=>{let j={};try{j=JSON.parse(localStorage.getItem(LS))||{}}catch{}own=+j.rate||0;const old=[...S.keys()];S.clear();for(const [k,v] of Object.entries(j.p||{}))S.set(k,{m:!!v.m,t:String(v.t||'')});for(const k of new Set([...old,...S.keys()]))if(k!==cur?.k)paint(k);showRate();tally()};
   read();
-  keep=()=>{try{localStorage.setItem(LS,JSON.stringify({rate:own,p:Object.fromEntries(S)}));note(HERE)}catch{note('This browser isn’t letting the page save. Your notes will be gone when you close it.')}};
+  keep=()=>{try{localStorage.setItem(LS,JSON.stringify({rate:own,p:Object.fromEntries(S)}));note(HERE())}catch{note('This browser isn’t letting the page save. Your notes will be gone when you close it.')}};
   addEventListener('storage',e=>{if(e.key===LS)read()});
-  note(HERE);open();if($('my').value)apply();
+  note(HERE());open();if($('my').value)apply();
 };
 const account=col=>{
-  const busy=new Map(),OK='Saved to your Claude account. Only you can see them. To show a friend, share the link.';let ready=false;
+  const busy=new Map(),OK=P.size?'These marks are on the public page too. What you add or change here is saved to your Claude account only.':'Saved to your Claude account. Only you can see them. To show a friend, share the link.';let ready=false;
   const slow=setTimeout(()=>note('Your marks and notes can’t be reached yet. Still trying…'),10000);
   // One write at a time for each record. The latest state wins, and a failed write is tried again.
   keep=async k=>{
@@ -485,7 +497,7 @@ const wholesale=(d,mine)=>{
 <p class="also"><b>Brands in the other categories that also give wholesale rates:</b> ${also.slice(0,-1).join(', ')} and ${also.at(-1)}.</p></div>`;
 };
 
-const start=d=>{
+const start=(d,marks)=>{
   $('wall').insertAdjacentHTML('beforeend',d.slice(0,77).map(b=>`<a href="#${esc(b.s)}" aria-label="${esc(b.n)}">${pic(b,b.p[0],160)}</a>`).join(''));
   let html='';
   for(const [y,id,name,intro] of CATS){
@@ -509,6 +521,8 @@ const start=d=>{
   }
   const all=secs.flatMap(s=>s.items);
   for(const i of all)CARD.set(i.k,i.li);
+  for(const [k,[m,t]] of Object.entries(marks?.p||{})){P.set(k,{m:!!m,t:String(t||'')});paint(k)}
+  if(P.size)tally();
   $('ty').insertAdjacentHTML('beforeend',Object.entries(TYPES).map(([k,v])=>`<option value="${k}">${v} (${all.filter(i=>i.type===k).length})</option>`).join(''));
   $('go').insertAdjacentHTML('beforeend',CATS.map(([y,,name])=>`<optgroup label="${name}">${d.filter(b=>b.y===y).sort((a,b)=>a.n.localeCompare(b.n)).map(b=>`<option value="${esc(b.s)}">${esc(b.n)}</option>`).join('')}</optgroup>`).join(''));
   showRate();connect();today();
@@ -523,7 +537,7 @@ const apply=()=>{
   for(const s of secs){
     let hit=0;
     for(const i of s.items){
-      const ok=(!cat||s.y===cat||cat==='2w'&&s.w===1)&&(!type||i.type===type)&&(!$('pr').value||i.price>0&&i.price>=lo&&i.price<hi)&&(!stock||i.stock)&&(!my||has(i.k,my))&&words.every(w=>i.text.includes(w)||((S.get(i.k)?.t||'')+' '+(G.get(i.k)?.t||'')).toLowerCase().includes(w));
+      const ok=(!cat||s.y===cat||cat==='2w'&&s.w===1)&&(!type||i.type===type)&&(!$('pr').value||i.price>0&&i.price>=lo&&i.price<hi)&&(!stock||i.stock)&&(!my||has(i.k,my))&&words.every(w=>i.text.includes(w)||((seen(i.k)?.t||'')+' '+(G.get(i.k)?.t||'')).toLowerCase().includes(w));
       i.li.hidden=!ok;if(ok)hit++;
     }
     s.e.hidden=!hit;count+=hit;if(hit)brands++;
@@ -531,12 +545,13 @@ const apply=()=>{
   for(const h of heads){const v=h.secs.filter(s=>!s.e.hidden).length;h.e.hidden=!v;h.e.querySelector('span').textContent=num(v,h.secs[0].y);if(h.more)h.more.hidden=!v||on}
   $('list').classList.toggle('f',on);
   $('x').hidden=!on&&!cat;$('none').hidden=!!count;
-  $('list').classList.toggle('k',!!my);$('ga').textContent=my==='s'?'Show all':'Only these';
-  $('none').firstElementChild.textContent=my&&my!=='s'&&![...S.keys()].some(k=>CARD.has(k)&&has(k,my))?'Nothing here yet. Mark a piece or write a note under it, and it will show up here.':'No best seller matches all of that.';
+  $('list').classList.toggle('k',!!my);$('pa').textContent=my==='a'?'Show all products':'Show only these';$('ga').textContent=my==='s'?'Show all':'Only these';
+  $('none').firstElementChild.textContent=my&&my!=='s'&&!keys().some(k=>has(k,my))?'Nothing here yet. Mark a piece or write a note under it, and it will show up here.':'No best seller matches all of that.';
   $('n').textContent=on||cat?`${count.toLocaleString('en-IN')} from ${brands} ${brands===1?'brand':'brands'}`:`${count.toLocaleString('en-IN')} products`;
 };
 const clear=()=>{$('q').value='';$('ca').value='';$('ty').value='';$('pr').value='';$('my').value='';$('st').checked=false;apply()};
 const show=id=>{
+  if(id==='marked'&&keys().some(k=>has(k,'a')))return marked();
   const c=CATS.find(c=>c[1]===id);
   if(c){clear();$('ca').value=c[0];apply();$(id).scrollIntoView();return}
   const e=id&&document.getElementById(id);if(!e||e.tagName!=='SECTION')return;if(e.hidden)clear();e.scrollIntoView();
@@ -547,15 +562,16 @@ $('q').addEventListener('input',apply);
 for(const i of['ca','ty','pr','my','st'])$(i).addEventListener('change',apply);
 $('list').addEventListener('click',e=>{
   const b=e.target.closest('.my button');if(!b)return;const k=b.closest('li').dataset.k;
-  if(b.className==='mk'){const v=S.get(k)||{};change(k,{...v,m:!v.m})}else edit(k);
+  if(b.className==='mk'){const v=seen(k)||{};change(k,{...v,m:!v.m})}else edit(k);
 });
-$('rt').addEventListener('input',e=>{const v=+e.target.value.replace(',','.');if(v>0){rate=v;for(const [k,n] of S)if(n.t)paint(k)}});
+$('rt').addEventListener('input',e=>{const v=+e.target.value.replace(',','.');if(v>0){rate=v;for(const k of keys())if(seen(k).t)paint(k)}});
 $('rt').addEventListener('change',e=>{const v=+e.target.value.replace(',','.')||0;own=v>0&&v!==base[0]?v:0;keep('rate');e.target.value=own||base[0];showRate()});
 $('rt').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)cur?.store()});
+$('pa').addEventListener('click',()=>{if($('my').value==='a'){clear();$('pb').scrollIntoView()}else marked()});
 $('sb').addEventListener('click',share);$('sl').addEventListener('focus',e=>e.target.select());
 $('ga').addEventListener('click',()=>{if($('my').value==='s')clear();else only();$('got').scrollIntoView()});
-$('gk').addEventListener('click',()=>{for(const [k,v] of [...G]){const o=S.get(k)||{};change(k,{m:o.m||v.m,t:o.t||v.t})}const n=G.size;drop();clear();$('my').value='m';apply();$('ss').textContent=`${n} ${n===1?'piece':'pieces'} added to your marks.`;$('ss').hidden=false});
+$('gk').addEventListener('click',()=>{for(const [k,v] of [...G]){const o=seen(k)||{};change(k,{m:o.m||v.m,t:o.t||v.t})}const n=G.size;drop();clear();$('my').value='a';apply();$('ss').textContent=`${n} ${n===1?'piece':'pieces'} added to your marks.`;$('ss').hidden=false});
 $('gx').addEventListener('click',()=>{const f=$('my').value==='s';drop();if(f)clear()});
 $('x').addEventListener('click',clear);$('x2').addEventListener('click',clear);
 // Each brand has its own link, such as #rubans.
@@ -574,7 +590,8 @@ const back=s=>{
   if(s?.at){const e=document.getElementById(s.at[0]);if(e)scrollBy(0,e.getBoundingClientRect().top-s.at[1])}
   if(s?.ed)edit(...s.ed);
 };
-const boot=s=>fetch('products.json?v=dc428568').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{start(d);back(s)}).catch(()=>{$('list').innerHTML='<p class="none">The product list didn’t load. Please reload the page.</p>'});
+// marks.json is asked for afresh each time, so new marks show at once. Without it, the page still works.
+const boot=s=>Promise.all([fetch('products.json?v=dc428568').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),fetch('marks.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null)]).then(([d,marks])=>{start(d,marks);back(s)}).catch(()=>{$('list').innerHTML='<p class="none">The product list didn’t load. Please reload the page.</p>'});
 hot?.ready?hot.ready(boot):boot(hot?.data);
 }
 </script>

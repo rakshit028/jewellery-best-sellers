@@ -400,9 +400,9 @@ $('rt').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)cur?.store()});
 $('x').addEventListener('click',clear);$('x2').addEventListener('click',clear);
 // Each brand has its own link, such as #rubans.
-const open=id=>{if(location.hash.slice(1)===id)show(id);else location.hash=id};
-$('go').addEventListener('change',e=>{const id=e.target.value;e.target.value='';if(id)open(id)});
-$('wall').addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();open(a.getAttribute('href').slice(1))}});
+const visit=id=>{if(location.hash.slice(1)===id)show(id);else location.hash=id};
+$('go').addEventListener('change',e=>{const id=e.target.value;e.target.value='';if(id)visit(id)});
+$('wall').addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();visit(a.getAttribute('href').slice(1))}});
 // If a store takes a photo down, leave a plain tile in its place.
 document.addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.remove()},true);
 addEventListener('hashchange',jump);

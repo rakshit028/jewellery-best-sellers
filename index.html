@@ -119,7 +119,7 @@ output{font-weight:600;white-space:nowrap}
 .got button{background:#2b0a1d;border-color:#2b0a1d;color:#fff}.got button+button{background:none;color:#2b0a1d}
 .got p button{height:auto;padding:4px 0 2px;border:0;background:none;color:inherit;font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:normal}
 .got form{flex-basis:100%;display:flex;flex-wrap:wrap;gap:10px;border-top:1px solid #2b0a1d55;padding-top:13px}
-.got form p{flex-basis:100%;margin:0;max-width:76ch;font-weight:500}
+.got form p{flex-basis:100%;margin:0;max-width:none;padding-right:max(0px,100% - 78ch);font-weight:500}
 .got input{flex:0 1 250px;min-width:0;height:44px;font:600 16px/1 Hind,"Noto Sans",system-ui,sans-serif;color:#2b0a1d;background:#fff;border:1px solid #2b0a1d;border-radius:6px;padding:2px 12px 0}
 .got input::placeholder{color:#6b4358;opacity:1}
 .tell{position:fixed;z-index:9;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom));margin:auto;width:min(580px,100% - 20px);display:grid;gap:8px;pointer-events:none}
@@ -371,7 +371,7 @@ const tally=()=>{
   $('pb').hidden=!count&&!on;$('mb').hidden=!count;$('ph').textContent=count?title:'No marked pieces yet';$('pa').hidden=!count;
   $('mb').querySelector('b').textContent=title;$('mb').lastChild.textContent=who.length||on&&mine?'by '+new Intl.ListFormat('en-GB').format(few):'with stars and China prices';
   // A name, or the pieces that more than one person marked, can be tapped to see just those.
-  const line=who.length||mine&&old||on?[...ppl.slice(0,9).flatMap((p,i)=>[i?', ':'',[p[3],`${p[2]} ${p[1]}`]]),ppl.length>9?`, ${ppl.length-9} more`:'',old?(ppl.length?', ':'')+`marked earlier ${old}`:'',`. ${price} with a China price.`,...(both?[' ',['b',`${both} marked by ${ppl.length+!!old===2?'both':'more than one'}`],'.']:[])]:[`${n('m')} starred, ${price} with a China price.`],same=JSON.stringify(line);
+  const line=who.length||mine&&old||on?[...ppl.slice(0,9).flatMap((p,i)=>[i?', ':'',[p[3],`${p[2]} ${p[1]}`]]),ppl.length>9?`, ${ppl.length-9} more`:'',old?(ppl.length?', ':'')+`marked earlier ${old}`:'',price?`. ${price} with a China price.`:'.',...(both?[' ',['b',`${both} marked by ${ppl.length+!!old===2?'both':'more than one'}`],'.']:[])]:[`${n('m')} starred, ${price} with a China price.`],same=JSON.stringify(line);
   if(same!==shown){shown=same;$('pp').replaceChildren(...line.map(x=>{if(!Array.isArray(x))return x;const b=document.createElement('button');b.type='button';b.textContent=x[1];b.onclick=()=>only(x[0]);return b}))}
   form();
 };
@@ -530,14 +530,16 @@ const connect=async()=>{
 let ask='',pick=true,inview=false,hush=false;try{hush=!!sessionStorage.getItem('hush')}catch{}
 const copies=()=>[...FILE].filter(([k,v])=>{const o=S.get(k);return o&&o.m===v.m&&tidy(o.t,400)===v.t}).map(([k])=>k);
 const form=()=>{
-  const on=live(),mine=mark(),w=ask==='same'&&W.get(low($('ln').value)),same=!on&&first===2?copies().length:0,its=mine===1?'Your mark is':`Your ${mine} marks are`;
+  const on=live(),mine=mark(),w=ask==='same'&&W.get(low($('ln').value)),same=!on&&first?copies().length:0,more=mine-same,them=mine===1?'it':'them',then='and each new star or rate the moment you make it.';
   $('lf').hidden=on?!ask:!mine;
+  const here=first===1&&!more?'Go live, and everyone sees each new mark the moment you make it.':first===2?'Go live to show your marks to everyone.':first===1?`${more} of your ${mine} marks ${more===1?'is':'are'} only on this device.`:`${mine===1?'Your mark is':`Your ${mine} marks are`} only on this device.`;
   const [q,yes,no]=w?[`${w.n} is live already, with ${many([...w.p].filter(([k,v])=>CARD.has(k)&&full(v)).length,'mark')}. Is that you?`,'Yes, that’s me','No, change the name']
     :on?['Type your new name.','Save name','Cancel']
-    :same?[`${its} only on this device, and ${same} of them were on this page before. Type your name and choose which are yours. Everyone then sees them, and each new star or rate the moment you make it.`,`All ${mine} are mine`,`Only ${mine-same} are mine`]
-    :[`${its} only on this device. Type your name and go live: everyone then sees ${mine===1?'it':'them'}, and each new star or rate the moment you make it.`,'Go live',''];
+    :first===2?[`${same} of the ${mine} marks on this device were on this page before. Type your name and choose which are yours. Everyone then sees them, ${then}`,`All ${mine} are mine`,`Only ${more} are mine`]
+    :first===1&&!more?['Type your name and go live. Your marks then carry your name, and everyone sees each new star or rate the moment you make it.','Go live','']
+    :[`${here} Type your name and go live: everyone then sees ${them}, ${then}`,'Go live',''];
   $('lq').textContent=q;$('lg').textContent=yes;$('lh').textContent=no;$('lh').hidden=!no;$('ln').hidden=!!w;
-  $('iv').hidden=on||!mine||hush||inview;$('it').textContent=its+' only on this device.';
+  $('iv').hidden=on||!mine||hush||inview;$('it').textContent=here;
 };
 const step=yes=>{
   const on=live();let n=tidy($('ln').value,24);
@@ -717,7 +719,7 @@ const back=s=>{
   if(s?.ed)edit(...s.ed);
 };
 // marks.json is asked for afresh each time, so new marks show at once. Without it, the page still works.
-const V='ea6f0ef4',older=v=>{try{if(!v||v===V||sessionStorage.getItem('newest')===v)return false;sessionStorage.setItem('newest',v);location.reload();return true}catch{return false}};
+const V='adb806dd',older=v=>{try{if(!v||v===V||sessionStorage.getItem('newest')===v)return false;sessionStorage.setItem('newest',v);location.reload();return true}catch{return false}};
 const boot=s=>Promise.all([fetch('products.json?v=dc428568').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),fetch('marks.json',{cache:'no-cache'}).then(r=>{const d=Date.parse(r.headers.get('date'))-Date.now();if(Math.abs(d)>120000)skew=d;return r.json()}).catch(()=>null)]).then(([d,marks])=>{if(older(marks?.v))return;start(d,marks);back(s)}).catch(()=>{$('list').innerHTML='<p class="none">The product list didn’t load. Please reload the page.</p>'});
 hot?.ready?hot.ready(boot):boot(hot?.data);
 }

@@ -372,10 +372,11 @@ const given=(raw,fresh)=>{
   clear();if(n)only();$('got').scrollIntoView();
 };
 const only=()=>{clear();$('my').value='s';apply()};
+// The ?v part changes every ten minutes, so the friend’s browser can’t open an older copy of the page that it kept.
 const share=async()=>{
   cur?.close();const n=mine().length,say=t=>{$('ss').textContent=t;$('ss').hidden=false};
   if(!n){$('sl').hidden=true;say('Nothing to share yet. Tap a star or write a rate first.');return}
-  const url=SITE+'#m='+pack(),done='Link copied. Send it to your friend, and share again after you mark more. Anyone with the link can see these marks.';
+  const url=`${SITE}?v=${Math.floor(Date.now()/6e5).toString(36)}#m=${pack()}`,done='Link copied. Send it to your friend, and share again after you mark more. Anyone with the link can see these marks.';
   $('sl').value=url;$('sl').hidden=false;
   if(navigator.share&&matchMedia('(pointer:coarse)').matches)try{await navigator.share({text:`I marked ${n} ${n===1?'piece':'pieces'} on this jewellery page:`,url});say('Share again after you mark more. Anyone with the link can see these marks.');return}catch(e){if(e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(url);say(done)}

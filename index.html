@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>Jewellery best sellers</title>
-<meta name="description" content="The 20 best sellers from each of 129 Indian jewellery brands, in Shopify’s own best-selling order, with photos, prices and links. 59 of them are a little different. Read on 31 December 2026.">
+<meta name="description" content="The 20 best sellers from each of 155 Indian jewellery brands, in Shopify’s own best-selling order, with photos, prices and links. 59 are a little different and 28 are wholesale sites. Read on 31 December 2026.">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
-<meta property="og:title" content="What 129 Indian jewellery brands sell most">
-<meta property="og:description" content="The 20 best sellers from each of 129 Indian jewellery brands, in Shopify’s own best-selling order, with photos, prices and links. 59 of them are a little different. Read on 31 December 2026.">
+<meta property="og:title" content="What 155 Indian jewellery brands sell most">
+<meta property="og:description" content="The 20 best sellers from each of 155 Indian jewellery brands, in Shopify’s own best-selling order, with photos, prices and links. 59 are a little different and 28 are wholesale sites. Read on 31 December 2026.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://cdn.shopify.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,9 +41,9 @@ p{margin:0}a{color:var(--link);text-underline-offset:3px}
 .say h1{font-size:clamp(34px,3.1vw,46px);text-wrap:wrap}
 .say p{font-size:clamp(16px,1.35vw,19px);max-width:44ch}
 .say p:last-child{font-size:15px}
-.cats{display:flex;flex-wrap:wrap;gap:10px;max-width:520px}
-.cats a{flex:1 1 180px;padding:11px 15px 8px;border-radius:6px;border:2px solid #fff;color:#fff;text-decoration:none;font-size:15px;line-height:1.25}
-.cats b{display:block;font-size:18px;font-weight:600}
+.cats{display:flex;flex-wrap:wrap;gap:8px;max-width:560px}
+.cats a{flex:1 1 150px;padding:10px 12px 7px;border-radius:6px;border:2px solid #fff;color:#fff;text-decoration:none;font-size:15px;line-height:1.25}
+.cats b{display:block;font-size:17px;font-weight:600;white-space:nowrap}
 .cats a:first-child{background:var(--gold);border-color:var(--gold);color:#2b0a1d}
 .cats a:hover b{text-decoration:underline;text-underline-offset:3px}
 .cats a:focus-visible{outline-color:#fff}
@@ -57,9 +57,9 @@ p{margin:0}a{color:var(--link);text-underline-offset:3px}
 </style>
 <header class="hero"><div class="wall" id="wall">
 <div class="say">
-<h1>What 129 Indian jewellery brands sell&nbsp;most</h1>
+<h1>What 155 Indian jewellery brands sell&nbsp;most</h1>
 <p>The 20 best sellers from each brand’s own store, in the order Shopify ranks them. Choose any photo to open the product.</p>
-<div class="cats"><a href="#different"><b>A little different</b>59 brands</a><a href="#classic"><b>Classic and everyday</b>70 brands</a></div>
+<div class="cats"><a href="#different"><b>A little different</b>59 brands</a><a href="#classic"><b>Classic, everyday</b>68 brands</a><a href="#wholesale"><b>Wholesale</b>28 sites</a></div>
 <p>All of it was checked with Shopify on 31 December 2026. Brands that couldn’t be checked aren’t shown.</p>
 </div>
 </div></header>
@@ -85,13 +85,13 @@ output{font-weight:600;white-space:nowrap}
 <select id="go" aria-label="Go to a brand"><option value="">Go to a brand</option></select>
 </div>
 <div class="flt">
-<select id="ca" aria-label="Category"><option value="">All brands</option><option value="1">A little different</option><option value="0">Classic and everyday</option></select>
+<select id="ca" aria-label="Category"><option value="">All brands</option><option value="1">A little different</option><option value="0">Classic and everyday</option><option value="2">Wholesale</option><option value="2w">Wholesale only, no retail</option></select>
 <select id="ty" aria-label="Type of product"><option value="">All types</option></select>
 <select id="pr" aria-label="Price"><option value="">Any price</option><option value="0-500">Under ₹500</option><option value="500-1000">₹500 to ₹999</option><option value="1000-2000">₹1,000 to ₹1,999</option><option value="2000-1e9">₹2,000 and above</option></select>
 <select id="my" aria-label="Your marks and notes"><option value="">Marks and notes</option><option value="m">Marked</option><option value="t">With a note</option><option value="y">China price</option></select>
 <label><input id="st" type="checkbox">In stock</label>
 <button id="x" type="button" hidden>Clear</button>
-<output id="n" aria-live="polite">2,580 products</output>
+<output id="n" aria-live="polite">3,100 products</output>
 </div>
 </div>
 
@@ -113,7 +113,7 @@ output{font-weight:600;white-space:nowrap}
 <style>
 .cat{background:var(--rani);color:#fff;padding:clamp(26px,3.4vw,46px) var(--g) clamp(20px,2.6vw,34px);display:flex;flex-wrap:wrap;gap:8px 32px;align-items:baseline;justify-content:space-between}
 .cat h2{font-size:clamp(36px,5vw,62px)}
-.cat p{flex-basis:100%;font-size:clamp(16px,1.5vw,20px);max-width:64ch}
+.cat p{flex-basis:100%;font-size:clamp(16px,1.5vw,20px);padding-right:max(0px,100% - 64ch)}
 .cat span{font-weight:600;font-size:18px}
 .grp{background:var(--tint);padding:15px var(--g) 11px;display:flex;flex-wrap:wrap;gap:2px 24px;align-items:baseline;justify-content:space-between}
 .grp h3{font-size:clamp(20px,2.2vw,26px)}
@@ -124,6 +124,36 @@ section:has(+.grp),section:has(+.cat),section:last-of-type{padding-bottom:clamp(
 .hd a{padding-block:10px;font-weight:500}
 .hd p{flex-basis:100%;color:var(--soft);font-size:15px}.hd .d{color:var(--ink);font-size:clamp(17px,1.6vw,20px);line-height:1.4;font-weight:500;padding-bottom:3px}
 .hd b{color:var(--ink);font-weight:600}
+.tag{display:inline-block;margin-right:12px;padding:4px 9px 1px;border:1px solid var(--ink);border-radius:4px;color:var(--ink);font-weight:600;font-size:14px;line-height:1.25;white-space:nowrap}
+.tag.only{background:var(--ink);color:var(--bg)}
+.wh{padding:clamp(26px,3.4vw,46px) var(--g) clamp(26px,3vw,40px);display:grid;gap:26px 56px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.wh h3{font-size:clamp(26px,2.8vw,36px);margin-bottom:12px}
+.wh p{max-width:64ch}.wh p+p{margin-top:12px}
+.wh table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.4}
+.wh th,.wh td{padding:10px 16px 7px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-weight:400}
+.wh thead th{font-size:14px;color:var(--soft);vertical-align:bottom;line-height:1.25}
+.wh tbody th{font-weight:600}
+.wh .nm{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.wh thead .nm{white-space:normal}.wh td.nm{font-weight:700}.wh .nm:last-child{padding-right:0}
+.wh .sm{margin-top:12px;font-size:14px;color:var(--soft)}
+.wh details,.wh .also{grid-column:1/-1}
+.wh summary{cursor:pointer;font:400 clamp(22px,2.2vw,28px)/1.2 var(--show);color:var(--link);padding:10px 0;width:fit-content}
+.wh summary::marker{font-size:.7em}
+.cmp td,.cmp tbody th{vertical-align:middle}.cmp .by th{padding:16px 0 6px;font-weight:600;color:var(--soft);font-size:15px}
+.cmp img{display:block;width:60px;height:60px;object-fit:cover;border-radius:4px;background:var(--tint)}
+.cmp .im{width:76px;padding:7px 16px 7px 0}.cmp .st{width:27%}.cmp .st a{display:block;font-size:17px;margin-bottom:3px}.cmp .st .tag{font-size:13px;padding:3px 7px 0;margin:0}
+.cmp .mo{width:24%}.cmp small{display:none}
+.wh .also{max-width:110ch;margin:0}
+@media(max-width:999px){.wh{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:679px){
+.wh th,.wh td{padding-right:10px}
+.cmp thead{display:none}.cmp table,.cmp tbody{display:block}
+.cmp tr{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:2px 12px;padding:12px 0 10px;border-bottom:1px solid var(--line)}
+.cmp .by{display:block;padding:14px 0 6px}.cmp .by th{padding:0;border:0}
+.cmp tr>*{border:0;padding:0!important;width:auto!important}
+.cmp .im{grid-row:span 3}.cmp .st .tag{margin-bottom:2px}
+.cmp .wt,.cmp .mo{grid-column:2/-1;font-size:15px}.cmp .mo::before{content:"Minimum: ";color:var(--soft)}
+.cmp .nm{grid-area:1/3}.cmp small{display:block;font-weight:400;font-size:13px;line-height:1.2;color:var(--soft)}
+}
 ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px 16px}
 li:first-child{grid-area:span 2/span 2}
 li{display:flex;flex-direction:column}
@@ -152,6 +182,7 @@ li:first-child b{background:var(--gold);color:#2b0a1d;font-size:30px;padding:8px
 .t{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:15px;line-height:1.32;font-weight:500;overflow-wrap:anywhere}
 li a:hover .t{text-decoration:underline;text-underline-offset:3px}
 .p{display:block;margin-top:3px;font-weight:700}
+.u{display:block;font-size:14px;font-weight:600;color:var(--soft)}
 .p s{font-weight:400;color:var(--soft);font-size:14px;margin-left:7px}
 li:first-child .t{font-size:20px;-webkit-line-clamp:3}li:first-child .p{font-size:20px}
 .f li:first-child{grid-area:auto}.f li:first-child .t{font-size:15px;-webkit-line-clamp:2}.f li:first-child .p{font-size:16px}.f li:first-child b{font-size:18px;padding:5px 7px 3px}
@@ -160,9 +191,9 @@ li:first-child .t{font-size:20px;-webkit-line-clamp:3}li:first-child .p{font-siz
 .f .more{display:none}
 .none{padding:60px var(--g);text-align:center;font-size:18px}.none button{height:44px;margin-top:14px;padding:2px 18px 0;border-radius:6px;border:0;font:600 16px/1 Hind,"Noto Sans",sans-serif}
 @media(max-width:999px){ol{gap:16px 10px}.t,.more small{font-size:13px}.p{font-size:15px}.p s{font-size:13px;margin-left:5px}li:first-child .t{font-size:16px}li:first-child .p{font-size:17px}.f li:first-child .t{font-size:13px}.f li:first-child .p{font-size:15px}}
-@media(max-width:679px){ol{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px}.ed .mk{display:none}.mk{width:32px}.my button{font-size:13px}.my .nt.has{padding:8px 6px 6px}.ph b{font-size:16px;min-width:26px}}
+@media(max-width:679px){ol{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px}.ed .mk{display:none}.mk{width:32px}.my button{font-size:13px}.my .nt.has{padding:8px 6px 6px}.ph b{font-size:16px;min-width:26px}.u{font-size:13px}}
 </style>
-<main id="list" class="off"><p class="none" id="wait">Loading 129 brands…</p></main>
+<main id="list" class="off"><p class="none" id="wait">Loading 155 brands…</p></main>
 <div class="none" id="none" hidden><p>No best seller matches all of that.</p><button type="button" id="x2">Show all products</button></div>
 
 <style>
@@ -177,25 +208,34 @@ footer a{color:#ff9cc6}
 <h2>How this was checked</h2>
 <div>
 <article><h3>Where the lists come from</h3>
-<p>Each list was read from the brand’s own Shopify store. 126 of them were read together on 31 December 2026 at 10:54 am India time. Foramour Jewels and Oprata were added at 11:53 am, and Blingvows at 3:02 pm. The store’s name and web address were matched to the brand first.</p>
-<p>The same day, each order was compared with the best-selling page on the brand’s own website, for every brand except Palmonas, which has no such page. It matched for 124 of 128. On the pages of Aulerth, Ishhaara and Sujatha Gold Covering, two neighbours were swapped. Estele put one more product on sale just after the read. Some of those pages leave out sold-out products and a few others, and this one keeps them.</p></article>
+<p>Each list was read from the brand’s own Shopify store. 125 of them were read together on 31 December 2026 at 10:54 am India time. Foramour Jewels and Oprata were added at 11:53 am, Blingvows at 3:02 pm, and the other 27 wholesale sites at 3:53 pm. The store’s name and web address were matched to the brand first.</p>
+<p>The same day, each order was compared with the best-selling page on the brand’s own website, for every brand except Palmonas and Krishaz Wholesale, which have no such page. It matched for 147 of 153. On the pages of Aulerth, Ishhaara, Sujatha Gold Covering and Dastoor Jewels, two neighbours were swapped. Sai Fashion Jewels had its first five in another order. Estele put one more product on sale just after the read. Some of those pages leave out sold-out products and a few others, and this one keeps them.</p></article>
 <article><h3>What “best seller” means</h3>
-<p>Shopify ranks a product by how many orders have ever included it, so an old favourite can sit above a newer hit. Shopify doesn’t show the number of orders. <a href="https://community.shopify.com/t/how-does-the-best-selling-sort-option-work-in-collections/21863" target="_blank" rel="noopener">Shopify’s explanation</a></p></article>
+<p>Shopify ranks a product by how many orders have ever included it, so an old favourite can sit above a newer hit. Shopify doesn’t show the number of orders.</p>
+<p>Pieces with equal orders come newest first. So where a store has few orders, the end of its list is only its newest stock. Every store here has at least 20 pieces that rank above that. <a href="https://community.shopify.com/t/how-does-the-best-selling-sort-option-work-in-collections/21863" target="_blank" rel="noopener">Shopify’s explanation</a></p></article>
 <article><h3>What “a little different” means</h3>
 <p>These 59 brands each have an idea or a look of their own. That is a judgement, made from their best sellers and their own descriptions. To show the brand is doing well, its website also had to be among the top 1 million in India.</p>
 <p>Some of them sell mostly silver, such as Quirksmith, Bhavya Ramesh, EINA and Oprata.</p></article>
+<article><h3>What “wholesale” means</h3>
+<p>These 28 sites say on their own pages that they supply shops or resellers. The 13 marked “Wholesale only” are run for bulk buyers, not as shops for the public. Minimum orders are the ones the sites state, and three of them state two different amounts.</p>
+<p>Prices are the ones the site shows to anyone. A few add GST on top, or give a lower price after you sign up. Dynamic Jewelove names its pieces only by code, so the type was added.</p></article>
 <article><h3>Order of the brands</h3>
 <p>Brands are grouped by how much their website is visited in India, using Google’s Chrome data for November 2026. The order inside a group isn’t a ranking.</p>
+<p>Google gives these groups but not exact visits. Wholesale sites in the same group are ordered by their groups in October and September.</p>
 <p>Olio, Mrinalini Chandra, KIRA The Label, Roma Narsinghani and Jewellery by Mitali Jain were in the top 1 million in September or October, but not in November.</p></article>
 <article><h3>What isn’t counted</h3>
 <p>Free gifts, gift cards, gift wrap, warranties, add-ons, pouches, organisers and empty boxes are skipped, because they ride along with other orders. Four products without a photo are skipped too. The next best seller takes the place, and each brand’s heading names what was left out.</p></article>
 <article><h3>Prices and photos</h3>
 <p>Prices are the ones shown to shoppers in India, for the cheapest option of a product. The crossed-out price is the store’s own. “Middle price” means half of the 20 cost more and half cost less.</p>
 <p>Photos load straight from each brand’s own store, and photos and names belong to the brands. Where a product’s main photo is a portrait, another photo or a closer crop of the same product is shown.</p></article>
-<article><h3>25 brands not shown</h3>
+<article><h3>26 brands not shown</h3>
 <p>No open store of their own: Zaveri Pearls, Priyaasi and Pipa Bella. Fida is ToniQ’s own label, and ToniQ is on this page.</p>
 <p>Not on Shopify: Jewelatoz, 20 Carat Jewellery, Viva Jewels, AccessHer, YouBella, Shining Diva, South India Jewels, Sudheer KT One Gram Gold, Ranika Jewellery, Velisse Jewells, Chidambaram Gold Covering, SFJ Chidambaram Gold Covering, Akriti Jewels, Tribe Amrapali, Altbabie, Last Night and Raabta by Rahul. Drip Project’s Shopify store is locked.</p>
-<p>Mostly not jewellery: Jewel Panda, whose best sellers include pens, toys and a shoe cabinet, and DRIPNOIR, which sells mostly glasses, belts and wallets. Fourseven was left out because almost everything it sells most is sold out.</p></article>
+<p>Mostly not jewellery: Jewel Panda, whose best sellers include pens, toys and a shoe cabinet, and DRIPNOIR, which sells mostly glasses, belts and wallets. Fourseven was left out because almost everything it sells most is sold out.</p>
+<p>Sai Handa Bangles was taken off this page. Only 5 of its pieces have more orders than the rest, so its list wasn’t a real top 20.</p></article>
+<article><h3>Wholesale sites not shown</h3>
+<p>Not on Shopify: KS Jewels Wholesale, AF Wholesale Jewels, The Earrings Factory, Jewel Mart Wholesale, Kanhai Jewels, Kiyu Ziyu, Shyam Baba Wholesale, Jagruti, Manek Ratna and Indian Jewellery Wholesale.</p>
+<p>On Shopify, but with too few orders to rank 20 pieces: CZ Fashion, JewelMap, Pooja Shree, Sirini, SparkleByDJ, Saloni Fashion Jewellery and Rich Creation.</p></article>
 </div>
 </footer>
 
@@ -207,10 +247,12 @@ const rs=n=>'₹'+n.toLocaleString('en-IN',{minimumFractionDigits:n%1?2:0,maximu
 const TYPES={n:'Necklaces and chains',e:'Earrings',b:'Bangles and bracelets',r:'Rings',m:'Mangalsutras',a:'Anklets and toe rings',p:'Nose pins',h:'Hair and head pieces',c:'Charms',k:'Brooches, cufflinks and buttons',w:'Watches',o:'Bags, eyewear and other'};
 const GROUPS={1:'In India’s top 5,000 websites',2:'In India’s top 10,000 websites',3:'In India’s top 50,000 websites',4:'In India’s top 100,000 websites',5:'Well-known names with quieter websites',6:'In India’s top 500,000 websites',7:'In India’s top 1 million websites'};
 // Category: value in the filter, id in the page, name, introduction.
-const CATS=[[1,'different','A little different','Crochet, real spices, magnets, manhole covers. These brands have an idea or a look of their own, and their websites have all reached India’s top 1 million since September.'],[0,'classic','Classic and everyday','Temple sets, kundan, bangles, mangalsutras and the simple gold-tone pieces people wear every day.']];
+const CATS=[[1,'different','A little different','Crochet, real spices, magnets, manhole covers. These brands have an idea or a look of their own, and their websites have all reached India’s top 1 million since September.'],[0,'classic','Classic and everyday','Temple sets, kundan, bangles, mangalsutras and the simple gold-tone pieces people wear every day.'],[2,'wholesale','Wholesale','Sites that supply shops and resellers, busiest website first. 13 sell wholesale only. The other 15 also sell to the public, so their lists mix both kinds of buyers. No site shows its sales, so visits from India are the closest sign of who sells the most.']];
+// Brands in the other two categories that offer wholesale on their own pages, and on what terms.
+const ALSO=[['the99jewel','15% or 25% off with a yearly plan'],['sasitrends','₹5,000 minimum'],['mannat-jewelz','25% off above ₹2,499'],['dreamjwell','3% to 15% off, from ₹5,000'],['jewels-kafe','₹50,000 minimum'],['jewels-galaxy','50 pieces minimum'],['jewellery-by-mitali-jain','5 pieces minimum'],['blindbling','12% off 11 pieces or more'],['south-temple-jewellery','special price for 10 or more'],['sukkhi','wholesale membership'],['tarinika','by email'],['i-jewels','by form'],['kattam','on WhatsApp'],['bling-queen','on request']];
 // Photos stay on the brand's own Shopify store; the page asks for a square one, w pixels wide.
 const pic=(b,p,w)=>{const u=b.c+p[6];return `<img src="${esc(u+(u.includes('crop=')?'':'&crop=center')+`&width=${w}&height=${w}`)}" alt="" width="${w}" height="${w}" loading="lazy" decoding="async">`};
-const secs=[],heads=[];
+const secs=[],heads=[],num=(n,y)=>n+(+y===2?' site':' brand')+(n===1?'':'s');
 
 // ---- Marks, notes and China prices ----
 // One record for each piece, {m: marked, t: note}, under a key made of brand and product.
@@ -325,24 +367,48 @@ const connect=async()=>{
 
 const card=(b,p,i)=>{
   const [t,h,v,was,stock]=p;
-  return `<li data-k="${esc(key(b.s,h))}"><a href="${esc(b.u+'/products/'+h)}" target="_blank" rel="noopener" title="${esc(t)}"><span class="ph">${pic(b,p,i?360:800)}<b>${i+1}</b>${stock?'':'<em>Sold out</em>'}</span><span class="t">${esc(t)}</span><span class="p">${rs(v)}${was?`<s><span class="v">was </span>${rs(was)}</s>`:''}</span></a><div class="my"><button type="button" class="mk" aria-pressed="false" aria-label="Mark ${esc(t)}"></button><button type="button" class="nt" aria-label="Add a China price or note to ${esc(t)}">¥ or note</button></div></li>`;
+  return `<li data-k="${esc(key(b.s,h))}"><a href="${esc(b.u+'/products/'+h)}" target="_blank" rel="noopener" title="${esc(t)}"><span class="ph">${pic(b,p,i?360:800)}<b>${i+1}</b>${stock?'':'<em>Sold out</em>'}</span><span class="t">${esc(t)}</span><span class="p">${v?rs(v):'Price on request'}${was?`<s><span class="v">was </span>${rs(was)}</s>`:''}</span>${b.e?.[i]?`<span class="u">${esc(b.e[i])}</span>`:''}</a><div class="my"><button type="button" class="mk" aria-pressed="false" aria-label="Mark ${esc(t)}"></button><button type="button" class="nt" aria-label="Add a China price or note to ${esc(t)}">¥ or note</button></div></li>`;
 };
+const tag=b=>b.w===1?'<span class="tag only">Wholesale only</span>':'<span class="tag">Also sells retail</span>';
 const brand=b=>{
   const left=[];
   if(b.k.length)left.push('Not counted: '+[...new Set(b.k)].map(esc).join('; ')+'.');
   if(b.q)left.push(b.q+' products without a photo were skipped.');
-  return `<section id="${esc(b.s)}"><div class="hd"><h4>${esc(b.n)}</h4><a href="${esc(b.u)}" target="_blank" rel="noopener">${esc(b.u.replace(/^https:\/\/(www\.)?/,''))}</a>${b.d?`<p class="d">${esc(b.d)}</p>`:''}<p>Middle price <b>${rs(b.m)}</b>. ${left.join(' ')}</p></div><ol role="list">${b.p.map((p,i)=>card(b,p,i)).join('')}<li class="more"><a href="${esc(b.l||b.u)}" target="_blank" rel="noopener"><span class="v">${esc(b.n)}: </span>See more<small>on its ${b.l?'live best-seller page':'website'}</small></a></li></ol></section>`;
+  const low=t=>t[0].toLowerCase()+t.slice(1),packs=Object.keys(b.e||{}).length>9;
+  const about=b.w?`${tag(b)}${b.w===1?'Minimum order':'Wholesale minimum'} <b>${esc(low(b.o))}</b>. ${b.m?`Middle price <b>${rs(b.m)}</b>${packs?' a pair or piece':''}.`:'Prices on request.'}${b.i?` Based in ${esc(b.i)}.`:''}`:`Middle price <b>${rs(b.m)}</b>.`;
+  return `<section id="${esc(b.s)}"><div class="hd"><h4>${esc(b.n)}</h4><a href="${esc(b.u)}" target="_blank" rel="noopener">${esc(b.u.replace(/^https:\/\/(www\.)?/,''))}</a>${b.d?`<p class="d">${esc(b.d+(b.x?' '+b.x:''))}</p>`:''}<p>${about} ${left.join(' ')}</p></div><ol role="list">${b.p.map((p,i)=>card(b,p,i)).join('')}<li class="more"><a href="${esc(b.l||b.u)}" target="_blank" rel="noopener"><span class="v">${esc(b.n)}: </span>See more<small>on its ${b.l?'live best-seller page':'website'}</small></a></li></ol></section>`;
+};
+
+// The top of the Wholesale category: what sells, at what price, and all its sites side by side.
+const mid=a=>{a=[...a].sort((x,y)=>x-y);const n=a.length>>1;return a.length%2?a[n]:(a[n-1]+a[n])/2};
+const each=(b,i)=>+(b.e?.[i]?.match(/₹(\d+)/)?.[1]||b.p[i][2]);
+const wholesale=(d,mine)=>{
+  const only=mine.filter(b=>b.w===1),all=only.flatMap(b=>b.p.map((p,i)=>[p[5],each(b,i)])),shops=d.filter(b=>b.y===0).flatMap(b=>b.p);
+  const row=(k,name)=>{const a=all.filter(x=>x[0]===k);return `<tr><th scope="row">${name}</th><td class="nm">${a.length}</td><td class="nm">${rs(Math.round(mid(a.map(x=>x[1]).filter(Boolean))))}</td><td class="nm">${rs(Math.round(mid(shops.filter(p=>p[5]===k).map(p=>p[2]))))}</td></tr>`};
+  const main=[['e','Earrings, a pair'],['n','Necklaces and pendants'],['b','Bangles and bracelets'],['r','Rings']],rest=all.filter(x=>!main.some(m=>m[0]===x[0])).length;
+  let g=0;
+  const sites=mine.map(b=>`${b.b!==g?(g=b.b,`<tr class="by"><th colspan="5" scope="colgroup">${GROUPS[g]}</th></tr>`):''}<tr><td class="im">${pic(b,b.p[0],120)}</td><th scope="row" class="st"><a href="#${esc(b.s)}">${esc(b.n)}</a>${tag(b)}</th><td class="wt">${esc(b.d)}</td><td class="mo">${esc(b.o)}</td><td class="nm">${b.m?`<small>Middle price</small>${rs(Math.round(b.m))}`:'Not shown'}</td></tr>`).join('');
+  const also=ALSO.map(([s,t])=>{const b=d.find(x=>x.s===s);return `<a href="#${s}">${esc(b.n)}</a>${t?` (${t})`:''}`});
+  return `<div class="wh"><div><h3>What sells most in wholesale</h3><p>This comes from the ${all.length} best sellers of the ${only.length} wholesale-only sites.</p>
+<p><b>A gold-tone heart pendant is No.&nbsp;1 on three of them:</b> ₹39 at everstyle B2B, ₹50 at Shuma Jewellers and ₹80 at Pawan Ratna.</p>
+<p><b>Flowers are the most common shape.</b> Counted by eye, 48 pieces have them, with tulips, roses and lotuses among them. Hearts and birds are on 15 each, bows and leaves on 10 each, and clovers on 8.</p>
+<p><b>Korean and anti-tarnish pieces lead on 7 of the 13 sites.</b> Three others sell mostly oxidised, enamel or coloured-stone earrings. The last three sell necklace sets, bangles and diamond-look pieces.</p>
+<p><b>Most of it is cheap.</b> ${all.filter(x=>x[1]&&x[1]<150).length} of the ${all.filter(x=>x[1]).length} pieces with a price cost less than ₹150.</p></div>
+<div><table><thead><tr><th scope="col">Type</th><th scope="col" class="nm">Best sellers</th><th scope="col" class="nm">Middle price in wholesale</th><th scope="col" class="nm">At the classic brands</th></tr></thead><tbody>${main.map(m=>row(...m)).join('')}<tr><th scope="row">Everything else</th><td class="nm">${rest}</td><td class="nm"></td><td class="nm"></td></tr></tbody></table>
+<p class="sm">Packs are counted by the pair or piece. Krishaz Wholesale hides its prices, so it is left out of the middle prices. The classic brands sell different pieces, so the gap is not a margin you can count on.</p></div>
+<details class="cmp"${matchMedia('(min-width:1000px)').matches?' open':''}><summary>Compare all ${mine.length} sites</summary><table><thead><tr><th scope="col" class="im">No.&nbsp;1</th><th scope="col" class="st">Site</th><th scope="col">Sells mostly</th><th scope="col" class="mo">Minimum order</th><th scope="col" class="nm">Middle price</th></tr></thead><tbody>${sites}</tbody></table></details>
+<p class="also"><b>Brands in the other categories that also give wholesale rates:</b> ${also.slice(0,-1).join(', ')} and ${also.at(-1)}.</p></div>`;
 };
 
 const start=d=>{
   $('wall').insertAdjacentHTML('beforeend',d.slice(0,77).map(b=>`<a href="#${esc(b.s)}" aria-label="${esc(b.n)}">${pic(b,b.p[0],160)}</a>`).join(''));
-  const num=n=>n+(n===1?' brand':' brands');
   let html='';
   for(const [y,id,name,intro] of CATS){
     const mine=d.filter(b=>b.y===y);let g=0;
-    html+=`<div class="cat" id="${id}"><h2>${name}</h2><span>${num(mine.length)}</span><p>${intro}</p></div>`;
+    html+=`<div class="cat" id="${id}"><h2>${name}</h2><span>${num(mine.length,y)}</span><p>${intro}</p></div>`;
+    if(y===2)html+=wholesale(d,mine);
     for(const b of mine){
-      if(b.b!==g){g=b.b;html+=`<div class="grp"><h3>${GROUPS[g]}</h3><span>${num(mine.filter(x=>x.b===g).length)}</span></div>`}
+      if(b.b!==g){g=b.b;html+=`<div class="grp"><h3>${GROUPS[g]}</h3><span>${num(mine.filter(x=>x.b===g).length,y)}</span></div>`}
       html+=brand(b);
     }
   }
@@ -350,9 +416,10 @@ const start=d=>{
   let cat,grp;
   for(const e of $('list').children){
     if(e.className==='cat'){cat={e,secs:[]};heads.push(cat);continue}
+    if(e.className==='wh'){cat.more=e;continue}
     if(e.className==='grp'){grp={e,secs:[]};heads.push(grp);continue}
     const b=d.find(x=>x.s===e.id);
-    const s={e,y:String(b.y),items:[...e.querySelectorAll('li:not(.more)')].map((li,i)=>({li,k:li.dataset.k,type:b.p[i][5],price:b.p[i][2],stock:b.p[i][4],text:(b.n+' '+b.p[i][0]+' '+TYPES[b.p[i][5]]).toLowerCase()}))};
+    const s={e,y:String(b.y),w:b.w,items:[...e.querySelectorAll('li:not(.more)')].map((li,i)=>({li,k:li.dataset.k,type:b.p[i][5],price:b.p[i][2],stock:b.p[i][4],text:(b.n+' '+b.p[i][0]+' '+TYPES[b.p[i][5]]+(b.w?' wholesale':'')).toLowerCase()}))};
     secs.push(s);cat.secs.push(s);grp.secs.push(s);
   }
   const all=secs.flatMap(s=>s.items);
@@ -369,12 +436,12 @@ const apply=()=>{
   for(const s of secs){
     let hit=0;
     for(const i of s.items){
-      const ok=(!cat||s.y===cat)&&(!type||i.type===type)&&i.price>=lo&&i.price<hi&&(!stock||i.stock)&&(!my||has(i.k,my))&&words.every(w=>i.text.includes(w)||(S.get(i.k)?.t||'').toLowerCase().includes(w));
+      const ok=(!cat||s.y===cat||cat==='2w'&&s.w===1)&&(!type||i.type===type)&&(!$('pr').value||i.price>0&&i.price>=lo&&i.price<hi)&&(!stock||i.stock)&&(!my||has(i.k,my))&&words.every(w=>i.text.includes(w)||(S.get(i.k)?.t||'').toLowerCase().includes(w));
       i.li.hidden=!ok;if(ok)hit++;
     }
     s.e.hidden=!hit;count+=hit;if(hit)brands++;
   }
-  for(const h of heads){const v=h.secs.filter(s=>!s.e.hidden).length;h.e.hidden=!v;h.e.querySelector('span').textContent=v+(v===1?' brand':' brands')}
+  for(const h of heads){const v=h.secs.filter(s=>!s.e.hidden).length;h.e.hidden=!v;h.e.querySelector('span').textContent=num(v,h.secs[0].y);if(h.more)h.more.hidden=!v||on}
   $('list').classList.toggle('f',on);
   $('x').hidden=!on&&!cat;$('none').hidden=!!count;
   $('none').firstElementChild.textContent=my&&![...S.keys()].some(k=>CARD.has(k)&&has(k,my))?'Nothing here yet. Mark a piece or write a note under it, and it will show up here.':'No best seller matches all of that.';
@@ -405,6 +472,7 @@ $('go').addEventListener('change',e=>{const id=e.target.value;e.target.value='';
 $('wall').addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();visit(a.getAttribute('href').slice(1))}});
 // If a store takes a photo down, leave a plain tile in its place.
 document.addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.remove()},true);
+$('list').addEventListener('click',e=>{const a=e.target.closest('.wh a');if(a){e.preventDefault();visit(a.getAttribute('href').slice(1))}});
 addEventListener('hashchange',jump);
 
 const hot=window.claude?.hot,F=['q','ca','ty','pr','my'];

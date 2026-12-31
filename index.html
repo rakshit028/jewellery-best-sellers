@@ -591,7 +591,8 @@ const back=s=>{
   if(s?.ed)edit(...s.ed);
 };
 // marks.json is asked for afresh each time, so new marks show at once. Without it, the page still works.
-const boot=s=>Promise.all([fetch('products.json?v=dc428568').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),fetch('marks.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null)]).then(([d,marks])=>{start(d,marks);back(s)}).catch(()=>{$('list').innerHTML='<p class="none">The product list didn’t load. Please reload the page.</p>'});
+const V='e859c08f',older=v=>{try{if(!v||v===V||sessionStorage.getItem('newest')===v)return false;sessionStorage.setItem('newest',v);location.reload();return true}catch{return false}};
+const boot=s=>Promise.all([fetch('products.json?v=dc428568').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),fetch('marks.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null)]).then(([d,marks])=>{if(older(marks?.v))return;start(d,marks);back(s)}).catch(()=>{$('list').innerHTML='<p class="none">The product list didn’t load. Please reload the page.</p>'});
 hot?.ready?hot.ready(boot):boot(hot?.data);
 }
 </script>

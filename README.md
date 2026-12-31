@@ -1,8 +1,8 @@
 # Jewellery best sellers
 
-The 20 best sellers from each of 126 Indian jewellery brands, in Shopify's own best-selling order, with photos, prices and links to each product: 2,520 in all.
+The 20 best sellers from each of 128 Indian jewellery brands, in Shopify's own best-selling order, with photos, prices and links to each product: 2,560 in all.
 
-- **[A little different](https://rakshit028.github.io/jewellery-best-sellers/#different)**: 57 brands with an idea or a look of their own
+- **[A little different](https://rakshit028.github.io/jewellery-best-sellers/#different)**: 59 brands with an idea or a look of their own
 - **[Classic and everyday](https://rakshit028.github.io/jewellery-best-sellers/#classic)**: 69 brands
 
 **Open the site: https://rakshit028.github.io/jewellery-best-sellers/**

@@ -128,6 +128,9 @@ output{font-weight:600;white-space:nowrap}
 .tell button{flex:none;height:40px;padding:2px 14px 0;border:0;border-radius:6px;background:var(--gold);color:#2b0a1d;font:600 16px/1 Hind,"Noto Sans",system-ui,sans-serif;cursor:pointer}
 .tell .q{width:40px;padding:0;background:none;color:inherit;font-size:24px;font-weight:400}
 .tell :focus-visible{outline-color:var(--gold)}
+#pk{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+@media(max-width:679px){#pk{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--g)*-1);padding-inline:var(--g)}}
+#pk button{flex:none;height:36px;padding:2px 11px 0;border:1px solid #2b0a1d;background:none;color:#2b0a1d;font-size:15px;font-weight:500}#pk b{font-weight:700}#pk button:hover{background:#2b0a1d;color:#fff}
 .got :focus-visible{outline-color:#2b0a1d}
 </style>
 <div class="mine">
@@ -137,7 +140,7 @@ output{font-weight:600;white-space:nowrap}
 <div id="lm"><span id="ls">Connecting…</span><button type="button" id="lc" hidden>Change name</button><button type="button" id="lx" hidden>Stop</button></div>
 <small id="sv" hidden>This browser isn’t letting the page save. Your marks will be gone when you close it.</small>
 </div>
-<div class="got" id="pb" hidden><div><h2 id="ph"></h2><p id="pp"></p></div><div><button type="button" id="pa">Show only these</button></div>
+<div class="got" id="pb" hidden><div><h2 id="ph"></h2><p id="pp"></p><div id="pk"></div></div><div><button type="button" id="pa">Show only these</button></div>
 <form id="lf" hidden><p id="lq"></p><input id="ln" maxlength="24" placeholder="Your name" aria-label="Your name" autocomplete="given-name" autocapitalize="words" enterkeyhint="go"><button id="lg">Go live</button><button type="button" id="lh" hidden></button></form></div>
 <div class="tell">
 <div id="ts" role="status" hidden><span id="tx"></span><button type="button" id="tg">Show</button><button type="button" id="tq" class="q" aria-label="Close">×</button></div>
@@ -207,8 +210,10 @@ li a{display:flex;flex-direction:column;color:inherit;text-decoration:none}li:fi
 .fr.st::before{content:"";flex:none;width:17px;height:17px;background:currentColor;-webkit-mask:var(--star) center/contain no-repeat;mask:var(--star) center/contain no-repeat;--star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l3 6.300 6.900.9-5 4.800 1.200 6.900-6.100-3.400-6.100 3.400 1.200-6.900-5-4.800 6.900-.9z'/%3E%3C/svg%3E")}
 .gv .ph{outline:3px solid var(--gold);outline-offset:1px}
 .ed .nt{display:none}
-.k .cat{padding-block:14px 9px}.k .cat h2{font-size:clamp(24px,2.8vw,34px)}.k .cat p,.k .grp,.k .hd .d{display:none}
-.k section{padding-block:18px 6px!important}.k .hd{margin-bottom:10px}.k .hd h4{font-size:clamp(23px,2.4vw,30px)}
+/* Marked pieces are grouped by type. There the small line names the brand, because the heading already says what the pieces are. */
+.kh{background:var(--tint);padding:15px var(--g) 11px;display:flex;flex-wrap:wrap;gap:2px 24px;align-items:baseline;justify-content:space-between}
+.kh h2{font-size:clamp(26px,2.9vw,36px);color:var(--link)}.kh span{font-weight:600}
+.kd ol{padding:20px var(--g) clamp(28px,3.4vw,46px)}.kd .ph b{display:none}
 .my textarea{flex:1 1 0;width:0;min-height:58px;field-sizing:content;resize:none;border:2px solid var(--link);border-radius:5px;background:var(--bg);color:var(--ink);padding:6px 8px 4px;font:500 16px/1.3 Hind,"Noto Sans",sans-serif;outline:0}
 .eq{flex-basis:100%;padding:4px 2px 0;font-size:14px;font-weight:600;min-height:23px}
 .off .my{opacity:.45;pointer-events:none}
@@ -219,6 +224,7 @@ li:first-child .ph{flex:1;aspect-ratio:auto}.f li:first-child .ph{flex:none;aspe
 .ph b{position:absolute;left:0;top:0;min-width:30px;padding:5px 7px 3px;text-align:center;background:#fff;color:#b00050;font:400 18px/1 var(--show);border-bottom-right-radius:5px}
 li:first-child b{background:var(--gold);color:#2b0a1d;font-size:30px;padding:8px 14px 5px}
 .ph em{position:absolute;left:0;bottom:0;padding:5px 9px 3px;background:#2b0a1d;color:#fff;font:600 13px/1.1 Hind,"Noto Sans",sans-serif;border-top-right-radius:5px}
+.ty{display:block;margin-bottom:1px;font-size:14px;line-height:1.3;font-weight:600;color:var(--link)}.kd .ty{color:var(--soft)}
 .t{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:15px;line-height:1.32;font-weight:500;overflow-wrap:anywhere}
 li a:hover .t{text-decoration:underline;text-underline-offset:3px}
 .p{display:block;margin-top:3px;font-weight:700}
@@ -230,7 +236,7 @@ li:first-child .t{font-size:20px;-webkit-line-clamp:3}li:first-child .p{font-siz
 .more small{font:500 15px/1.25 Hind,"Noto Sans",sans-serif;text-wrap:balance}.more a:hover small{text-decoration:underline;text-underline-offset:3px}
 .f .more{display:none}
 .none{padding:60px var(--g);text-align:center;font-size:18px}.none button{height:44px;margin-top:14px;padding:2px 18px 0;border-radius:6px;border:0;font:600 16px/1 Hind,"Noto Sans",sans-serif}
-@media(max-width:999px){ol{gap:16px 10px}.t,.more small{font-size:13px}.p{font-size:15px}.p s{font-size:13px;margin-left:5px}li:first-child .t{font-size:16px}li:first-child .p{font-size:17px}.f li:first-child .t{font-size:13px}.f li:first-child .p{font-size:15px}}
+@media(max-width:999px){ol{gap:16px 10px}.ty,.t,.more small{font-size:13px}.p{font-size:15px}.p s{font-size:13px;margin-left:5px}li:first-child .t{font-size:16px}li:first-child .p{font-size:17px}.f li:first-child .t{font-size:13px}.f li:first-child .p{font-size:15px}}
 @media(max-width:679px){ol{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px}.ed .mk{display:none}.mk{width:32px}.my button{font-size:13px}.my .nt.has{padding:8px 6px 6px}.ph b{font-size:16px;min-width:26px}.u{font-size:13px}.fr{font-size:13px;gap:4px;padding:5px 6px 3px}.fr.st::before{width:15px;height:15px}}
 </style>
 <main id="list" class="off"><p class="none" id="wait">Loading 155 brands…</p></main>
@@ -260,6 +266,8 @@ footer a{color:#ff9cc6}
 <article><h3>What “wholesale” means</h3>
 <p>These 28 sites say on their own pages that they supply shops or resellers. The 13 marked “Wholesale only” are run for bulk buyers, not as shops for the public. Minimum orders are the ones the sites state, and three of them state two different amounts.</p>
 <p>Prices are the ones the site shows to anyone. A few add GST on top, or give a lower price after you sign up. Dynamic Jewelove names its pieces only by code, so the type was added.</p></article>
+<article><h3>What each piece is</h3>
+<p>The line above a name says what the piece is. It was read from the product’s name, and where the name doesn’t say, from its photo. A set goes with its main piece, so a necklace with earrings is a necklace.</p></article>
 <article><h3>Order of the brands</h3>
 <p>Brands are grouped by how much their website is visited in India, using Google’s Chrome data for November 2026. The order inside a group isn’t a ranking.</p>
 <p>Google gives these groups but not exact visits. Wholesale sites in the same group are ordered by their groups in October and September.</p>
@@ -287,7 +295,9 @@ footer a{color:#ff9cc6}
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const rs=n=>'₹'+n.toLocaleString('en-IN',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
-const TYPES={n:'Necklaces and chains',e:'Earrings',b:'Bangles and bracelets',r:'Rings',m:'Mangalsutras',a:'Anklets and toe rings',p:'Nose pins',h:'Hair and head pieces',c:'Charms',k:'Brooches, cufflinks and buttons',w:'Watches',o:'Bags, eyewear and other'};
+// The first letter of a piece's code is its type, and the whole code is the name it gets on the page.
+const TYPES={e:'Earrings',n:'Necklaces and chains',b:'Bangles and bracelets',r:'Rings',h:'Hair and head pieces',p:'Nose pins',a:'Anklets and toe rings',m:'Mangalsutras',t:'Waist belts and chains',c:'Charms',k:'Brooches, cufflinks and buttons',w:'Watches',o:'Bags, eyewear and other'};
+const NAMES={e:'Earrings',ec:'Ear cuff',ek:'Ear chain',n:'Necklace',nc:'Chain',np:'Pendant',b:'Bracelet',bb:'Bangles',bo:'Bangle',bh:'Hand chain',bk:'Rakhi',r:'Ring',h:'Hair piece',ht:'Maang tikka',hc:'Hair clip',hs:'Hair tie',hb:'Headband',hd:'Bindi',hf:'Hair flowers',hj:'Face jewellery',hm:'Matha patti',p:'Nose pin',a:'Anklet',at:'Toe ring',m:'Mangalsutra',t:'Waist belt',tc:'Waist chain',tb:'Belt',c:'Charm',cb:'Bag charm',cp:'Phone charm',ck:'Key chain',cw:'Watch charm',k:'Brooch',kc:'Cufflinks',kb:'Buttons',ks:'Saree pin',w:'Watch',ob:'Bag',oe:'Eyewear',os:'Sunglasses',oh:'Home decor',op:'Phone case',oj:'Mystery jar',og:'Gift box',oy:'Saree',ot:'Hat',ok:'Socks',on:'Press-on nails',ox:'Chain part',oz:'Stud bars'};
 const GROUPS={1:'In India’s top 5,000 websites',2:'In India’s top 10,000 websites',3:'In India’s top 50,000 websites',4:'In India’s top 100,000 websites',5:'Well-known names with quieter websites',6:'In India’s top 500,000 websites',7:'In India’s top 1 million websites'};
 // Category: value in the filter, id in the page, name, introduction.
 const CATS=[[1,'different','A little different','Crochet, real spices, magnets, manhole covers. These brands have an idea or a look of their own, and their websites have all reached India’s top 1 million since September.'],[0,'classic','Classic and everyday','Temple sets, kundan, bangles, mangalsutras and the simple gold-tone pieces people wear every day.'],[2,'wholesale','Wholesale','Sites that supply shops and resellers, busiest website first. 13 sell wholesale only. The other 15 also sell to the public, so their lists mix both kinds of buyers. No site shows its sales, so visits from India are the closest sign of who sells the most.']];
@@ -295,7 +305,7 @@ const CATS=[[1,'different','A little different','Crochet, real spices, magnets, 
 const ALSO=[['the99jewel','15% or 25% off with a yearly plan'],['sasitrends','₹5,000 minimum'],['mannat-jewelz','25% off above ₹2,499'],['dreamjwell','3% to 15% off, from ₹5,000'],['jewels-kafe','₹50,000 minimum'],['jewels-galaxy','50 pieces minimum'],['jewellery-by-mitali-jain','5 pieces minimum'],['blindbling','12% off 11 pieces or more'],['south-temple-jewellery','special price for 10 or more'],['sukkhi','wholesale membership'],['tarinika','by email'],['i-jewels','by form'],['kattam','on WhatsApp'],['bling-queen','on request']];
 // Photos stay on the brand's own Shopify store; the page asks for a square one, w pixels wide.
 const pic=(b,p,w)=>{const u=b.c+p[6];return `<img src="${esc(u+(u.includes('crop=')?'':'&crop=center')+`&width=${w}&height=${w}`)}" alt="" width="${w}" height="${w}" loading="lazy" decoding="async">`};
-const secs=[],heads=[],num=(n,y)=>n+(+y===2?' site':' brand')+(n===1?'':'s');
+const secs=[],heads=[],BOX={},TYPE=new Map(),num=(n,y)=>n+(+y===2?' site':' brand')+(n===1?'':'s');
 
 // ---- Marks, notes and China prices ----
 // S holds the marks made on this device, {m: starred, t: note, s: when, in seconds}, under a key made of brand and product.
@@ -373,7 +383,7 @@ const tally=()=>{
   // A name, or the pieces that more than one person marked, can be tapped to see just those.
   const line=who.length||mine&&old||on?[...ppl.slice(0,9).flatMap((p,i)=>[i?', ':'',[p[3],`${p[2]} ${p[1]}`]]),ppl.length>9?`, ${ppl.length-9} more`:'',old?(ppl.length?', ':'')+`marked earlier ${old}`:'',price?`. ${price} with a China price.`:'.',...(both?[' ',['b',`${both} marked by ${ppl.length+!!old===2?'both':'more than one'}`],'.']:[])]:[`${n('m')} starred, ${price} with a China price.`],same=JSON.stringify(line);
   if(same!==shown){shown=same;$('pp').replaceChildren(...line.map(x=>{if(!Array.isArray(x))return x;const b=document.createElement('button');b.type='button';b.textContent=x[1];b.onclick=()=>only(x[0]);return b}))}
-  form();
+  form();chips();
 };
 const save=()=>{const j={rate:own,v:ver,f:first,p:Object.fromEntries(S)};$('sv').hidden=keep('',j)||(keep('-live',[]),keep('',j))};
 const pull=()=>{const j=kept('');let n=0;if(j?.v===2){first=j.f||0;own=+j.rate||0;for(const [k,v] of Object.entries(j.p||{}))if((+v.s||1)>(S.get(k)?.s||0)){S.set(k,{m:!!v.m,t:String(v.t||''),s:+v.s||1});n++}}return n};
@@ -434,7 +444,8 @@ const read=async e=>{
 // Safari doesn't hold the list still when something above it grows, so the page does it there.
 const still=f=>{
   if(CSS.supports('overflow-anchor','auto'))return f();
-  const e=document.elementFromPoint(innerWidth/2,innerHeight/2)?.closest('li,section,.cat,.grp,.got,.mine'),a=e?.getBoundingClientRect().top;f();const d=e?.isConnected&&!e.hidden?e.getBoundingClientRect().top-a:0;if(d)scrollBy(0,d);
+  let e;for(const y of[.5,.4,.6,.3,.7])for(const x of[.5,.2,.8])e||=document.elementFromPoint(innerWidth*x,innerHeight*y)?.closest('li,.hd,.kh,.cat,.grp,.got,.mine,footer');
+  const a=e?.getBoundingClientRect().top;f();const d=e?.isConnected&&!e.hidden?e.getBoundingClientRect().top-a:0;if(d)scrollBy(0,d);
 };
 // Puts all records together. The same name on two devices is one person, and the latest change to a piece wins.
 const mix=()=>{
@@ -457,7 +468,7 @@ const news=(d,was)=>{
   const a=[...p].filter(([k,v])=>{const o=was?.get(k);return CARD.has(k)&&full(v)&&(v.m&&!o?.m||v.t&&v.t!==o?.t)});if(!a.length)return;
   if(a.length>1)return tell(was?`${d.n} marked ${a.length} more pieces`:`${d.n} is live with ${many(a.length,'marked piece')}`,()=>only('p:'+id));
   const [k,v]=a[0],li=CARD.get(k),y=v.t&&yuan(v.t),rest=y?(sum(y)+' '+y.rest).trim():v.t,name=li.querySelector('.t').textContent;
-  tell(v.m&&!was?.get(k)?.m?`${d.n} starred ${name}${rest?': '+rest:''}`:`${d.n} on ${name}: ${rest}`,()=>{if(li.hidden||li.closest('section').hidden)clear();li.scrollIntoView({block:'center'})});
+  tell(v.m&&!was?.get(k)?.m?`${d.n} starred ${name}${rest?': '+rest:''}`:`${d.n} on ${name}: ${rest}`,()=>{if(li.hidden||li.closest('section')?.hidden)clear();li.scrollIntoView({block:'center'})});
 };
 const hold=()=>{let n=0;keep('-live',[...DOCS.values()].map(d=>d.ev).filter(e=>(n+=e.content.length+600)<15e5))};
 const busy=new Set();
@@ -587,7 +598,7 @@ const today=()=>fetch('https://api.frankfurter.dev/v1/latest?base=CNY&symbols=IN
 
 const card=(b,p,i)=>{
   const [t,h,v,was,stock]=p;
-  return `<li data-k="${esc(key(b.s,h))}"><a href="${esc(b.u+'/products/'+h)}" target="_blank" rel="noopener" title="${esc(t)}"><span class="ph">${pic(b,p,i?360:800)}<b>${i+1}</b>${stock?'':'<em>Sold out</em>'}</span><span class="t">${esc(t)}</span><span class="p">${v?rs(v):'Price on request'}${was?`<s><span class="v">was </span>${rs(was)}</s>`:''}</span>${b.e?.[i]?`<span class="u">${esc(b.e[i])}</span>`:''}</a><div class="my"><button type="button" class="mk" aria-pressed="false" aria-label="Mark ${esc(t)}"></button><button type="button" class="nt" aria-label="Add a China price or note to ${esc(t)}">¥ or note</button></div></li>`;
+  return `<li data-k="${esc(key(b.s,h))}"><a href="${esc(b.u+'/products/'+h)}" target="_blank" rel="noopener" title="${esc(t)}"><span class="ph">${pic(b,p,i?360:800)}<b>${i+1}</b>${stock?'':'<em>Sold out</em>'}</span><span class="ty">${NAMES[p[5]]}</span><span class="t">${esc(t)}</span><span class="p">${v?rs(v):'Price on request'}${was?`<s><span class="v">was </span>${rs(was)}</s>`:''}</span>${b.e?.[i]?`<span class="u">${esc(b.e[i])}</span>`:''}</a><div class="my"><button type="button" class="mk" aria-pressed="false" aria-label="Mark ${esc(t)}"></button><button type="button" class="nt" aria-label="Add a China price or note to ${esc(t)}">¥ or note</button></div></li>`;
 };
 const tag=b=>b.w===1?'<span class="tag only">Wholesale only</span>':'<span class="tag">Also sells retail</span>';
 const brand=b=>{
@@ -603,8 +614,8 @@ const brand=b=>{
 const mid=a=>{a=[...a].sort((x,y)=>x-y);const n=a.length>>1;return a.length%2?a[n]:(a[n-1]+a[n])/2};
 const each=(b,i)=>+(b.e?.[i]?.match(/₹(\d+)/)?.[1]||b.p[i][2]);
 const wholesale=(d,mine)=>{
-  const only=mine.filter(b=>b.w===1),all=only.flatMap(b=>b.p.map((p,i)=>[p[5],each(b,i)])),shops=d.filter(b=>b.y===0).flatMap(b=>b.p);
-  const row=(k,name)=>{const a=all.filter(x=>x[0]===k);return `<tr><th scope="row">${name}</th><td class="nm">${a.length}</td><td class="nm">${rs(Math.round(mid(a.map(x=>x[1]).filter(Boolean))))}</td><td class="nm">${rs(Math.round(mid(shops.filter(p=>p[5]===k).map(p=>p[2]))))}</td></tr>`};
+  const only=mine.filter(b=>b.w===1),all=only.flatMap(b=>b.p.map((p,i)=>[p[5][0],each(b,i)])),shops=d.filter(b=>b.y===0).flatMap(b=>b.p);
+  const row=(k,name)=>{const a=all.filter(x=>x[0]===k);return `<tr><th scope="row">${name}</th><td class="nm">${a.length}</td><td class="nm">${rs(Math.round(mid(a.map(x=>x[1]).filter(Boolean))))}</td><td class="nm">${rs(Math.round(mid(shops.filter(p=>p[5][0]===k).map(p=>p[2]))))}</td></tr>`};
   const main=[['e','Earrings, a pair'],['n','Necklaces and pendants'],['b','Bangles and bracelets'],['r','Rings']],rest=all.filter(x=>!main.some(m=>m[0]===x[0])).length;
   let g=0;
   const sites=mine.map(b=>`${b.b!==g?(g=b.b,`<tr class="by"><th colspan="5" scope="colgroup">${GROUPS[g]}</th></tr>`):''}<tr><td class="im">${pic(b,b.p[0],120)}</td><th scope="row" class="st"><a href="#${esc(b.s)}">${esc(b.n)}</a>${tag(b)}</th><td class="wt">${esc(b.d)}</td><td class="mo">${esc(b.o)}</td><td class="nm">${b.m?`<small>Middle price</small>${rs(Math.round(b.m))}`:'Not shown'}</td></tr>`).join('');
@@ -639,11 +650,15 @@ const start=(d,marks)=>{
     if(e.className==='wh'){cat.more=e;continue}
     if(e.className==='grp'){grp={e,secs:[]};heads.push(grp);continue}
     const b=d.find(x=>x.s===e.id);
-    const s={e,y:String(b.y),w:b.w,items:[...e.querySelectorAll('li:not(.more)')].map((li,i)=>({li,k:li.dataset.k,type:b.p[i][5],price:b.p[i][2],stock:b.p[i][4],text:(b.n+' '+b.p[i][0]+' '+TYPES[b.p[i][5]]+(b.w?' wholesale':'')).toLowerCase()}))};
+    const s={e,ol:e.lastElementChild,n:b.n,y:String(b.y),w:b.w,items:[...e.querySelectorAll('li:not(.more)')].map((li,i)=>({li,k:li.dataset.k,no:i+1,code:b.p[i][5],type:b.p[i][5][0],price:b.p[i][2],stock:b.p[i][4],text:(b.n+' '+b.p[i][0]+' '+TYPES[b.p[i][5][0]]+' '+NAMES[b.p[i][5]]+(b.w?' wholesale':'')).toLowerCase()}))};
     secs.push(s);cat.secs.push(s);grp.secs.push(s);
   }
   const all=secs.flatMap(s=>s.items);
-  for(const i of all)CARD.set(i.k,i.li);
+  for(const i of all){CARD.set(i.k,i.li);TYPE.set(i.k,i.type)}
+  for(const [t,name] of Object.entries(TYPES)){
+    const e=document.createElement('div');e.className='kd';e.hidden=true;e.innerHTML=`<div class="kh"><h2>${name}</h2><span></span></div><ol role="list"></ol>`;
+    $('list').append(e);BOX[t]={e,ol:e.lastElementChild,n:e.querySelector('span')};
+  }
   for(const k of CARD.keys())BY.set(code(k),k);
   for(const [k,[m,t]] of Object.entries(marks?.p||{}))FILE.set(k,{m:!!m,t:tidy(t,400),s:1});
   load();mix();$('list').classList.remove('off');
@@ -651,6 +666,41 @@ const start=(d,marks)=>{
   $('go').insertAdjacentHTML('beforeend',CATS.map(([y,,name])=>`<optgroup label="${name}">${d.filter(b=>b.y===y).sort((a,b)=>a.n.localeCompare(b.n)).map(b=>`<option value="${esc(b.s)}">${esc(b.n)}</option>`).join('')}</optgroup>`).join(''));
   showRate();connect();today();
   jump();
+};
+
+// With a marks filter on, the pieces leave their brands and stand in one group for each type: earrings with earrings, rings with rings. They go back when the filter goes.
+let sorted=false;
+const sort=my=>{
+  if(!my&&!sorted)return;sorted=!!my;
+  const to=Object.fromEntries(Object.keys(TYPES).map(t=>[t,[]]));
+  for(const s of secs){
+    let next=s.ol.lastElementChild;
+    for(const i of [...s.items].reverse()){
+      if(my&&!i.li.hidden)continue;
+      if(i.li.parentNode!==s.ol){s.ol.insertBefore(i.li,next);i.li.querySelector('.ty').textContent=NAMES[i.code]}
+      next=i.li;
+    }
+    if(my)for(const i of s.items)if(!i.li.hidden)to[i.type].push([s,i]);
+  }
+  for(const [t,g] of Object.entries(BOX)){
+    let at=g.ol.firstElementChild;
+    for(const [s,{li,no}] of to[t]){
+      if(li===at){at=at.nextElementSibling;continue}
+      if(li.parentNode===s.ol){li.querySelector('.ty').textContent=`${s.n}, No. ${no}`}
+      g.ol.insertBefore(li,at);
+    }
+    const n=to[t].length;g.e.hidden=!n;g.n.textContent=n===1?'1 piece':`${n} pieces`;
+  }
+};
+// The yellow bar counts the marked pieces of each type. A tap goes to that group.
+let chipped='';
+const chips=()=>{
+  const my=$('my').value||'a',n={};for(const k of keys())if(has(k,my)){const t=TYPE.get(k);n[t]=(n[t]||0)+1}
+  const a=Object.keys(TYPES).filter(t=>n[t]).map(t=>[t,n[t]]),now=JSON.stringify(a);if(now===chipped)return;chipped=now;
+  $('pk').replaceChildren(...a.map(([t,c])=>{
+    const b=document.createElement('button'),e=document.createElement('b');b.type='button';e.textContent=c;b.append(TYPES[t]+' ',e);
+    b.onclick=()=>{const g=BOX[t].e;if(g.hidden){const w=$('my').value||'a';clear();$('my').value=w;apply()}g.scrollIntoView()};return b;
+  }));
 };
 
 const apply=()=>{
@@ -663,12 +713,13 @@ const apply=()=>{
       const ok=(!cat||s.y===cat||cat==='2w'&&s.w===1)&&(!type||i.type===type)&&(!$('pr').value||i.price>0&&i.price>=lo&&i.price<hi)&&(!stock||i.stock)&&(!my||has(i.k,my))&&(!find.length||find.every((w=>x=>w.includes(x))(i.text+' '+words(i.k))));
       i.li.hidden=!ok;if(ok)hit++;
     }
-    s.e.hidden=!hit;count+=hit;if(hit)brands++;
+    s.e.hidden=!hit||!!my;count+=hit;if(hit)brands++;
   }
+  sort(my);chips();
   for(const h of heads){const v=h.secs.filter(s=>!s.e.hidden).length;h.e.hidden=!v;h.e.querySelector('span').textContent=num(v,h.secs[0].y);if(h.more)h.more.hidden=!v||on}
   $('list').classList.toggle('f',on);
   $('x').hidden=!on&&!cat;$('none').hidden=!!count;
-  $('list').classList.toggle('k',!!my);$('pa').textContent=my?'Show all products':'Show only these';
+  $('pa').textContent=my?'Show all products':'Show only these';
   $('none').firstElementChild.textContent=my&&!keys().some(k=>has(k,my))?'Nothing here yet. Mark a piece or write a note under it, and it will show up here.':'No best seller matches all of that.';
   $('n').textContent=on||cat?`${count.toLocaleString('en-IN')} from ${brands} ${brands===1?'brand':'brands'}`:`${count.toLocaleString('en-IN')} products`;
 };
@@ -719,8 +770,8 @@ const back=s=>{
   if(s?.ed)edit(...s.ed);
 };
 // marks.json is asked for afresh each time, so new marks show at once. Without it, the page still works.
-const V='adb806dd',older=v=>{try{if(!v||v===V||sessionStorage.getItem('newest')===v)return false;sessionStorage.setItem('newest',v);location.reload();return true}catch{return false}};
-const boot=s=>Promise.all([fetch('products.json?v=dc428568').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),fetch('marks.json',{cache:'no-cache'}).then(r=>{const d=Date.parse(r.headers.get('date'))-Date.now();if(Math.abs(d)>120000)skew=d;return r.json()}).catch(()=>null)]).then(([d,marks])=>{if(older(marks?.v))return;start(d,marks);back(s)}).catch(()=>{$('list').innerHTML='<p class="none">The product list didn’t load. Please reload the page.</p>'});
+const V='f14194c1',older=v=>{try{if(!v||v===V||sessionStorage.getItem('newest')===v)return false;sessionStorage.setItem('newest',v);location.reload();return true}catch{return false}};
+const boot=s=>Promise.all([fetch('products.json?v=84b13b7a').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),fetch('marks.json',{cache:'no-cache'}).then(r=>{const d=Date.parse(r.headers.get('date'))-Date.now();if(Math.abs(d)>120000)skew=d;return r.json()}).catch(()=>null)]).then(([d,marks])=>{if(older(marks?.v))return;start(d,marks);back(s)}).catch(()=>{$('list').innerHTML='<p class="none">The product list didn’t load. Please reload the page.</p>'});
 hot?.ready?hot.ready(boot):boot(hot?.data);
 }
 </script>

@@ -8,10 +8,10 @@ The 20 best sellers from each of 155 Indian jewellery brands, and 60 from Jewels
 
 **Open the site: https://rakshit028.github.io/jewellery-best-sellers/**
 
-- Every list was read from the brand's own Shopify store on 31 December 2026, and JewelsMars again on 2 January 2027. Prices and stock don't update.
+- Every list was read from the brand's own Shopify store on 31 December 2026, and JewelsMars and the stock of every piece again on 2 January 2027. Prices and stock don't update by themselves.
 - Brands that couldn't be checked with Shopify aren't shown.
 - Every piece says what it is: earrings, a ring, a bracelet and so on. The name of the product decides, or its photo where the name doesn't say. Marked pieces are grouped by type.
-- Sold-out pieces of JewelsMars say since when, as far as Shopify and a public web archive show it.
+- Sold-out pieces say since when, as far as Shopify shows it.
 - Tap the star to mark a piece, and write a note next to it. A number such as 3.2 is read as yuan and shown in rupees, at the day's market rate or one you type in.
 - On the marked pieces, write how many to order. The page multiplies each quantity by the China price and adds up the whole order in yuan and rupees. Shipping, duty and GST are not included.
 - Marks are live. Type a name and go live, and everyone who has the page open sees each star, note and quantity the moment you make it. Anyone can join in.

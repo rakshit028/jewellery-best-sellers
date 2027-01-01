@@ -1,6 +1,6 @@
 # Jewellery best sellers
 
-The 20 best sellers from each of 155 Indian jewellery brands, in Shopify's own best-selling order, with photos, prices and links to each product: 3,100 in all.
+The 20 best sellers from each of 155 Indian jewellery brands, and 60 from JewelsMars, in Shopify's own best-selling order, with photos, prices and links to each product: 3,140 in all.
 
 - **[A little different](https://rakshit028.github.io/jewellery-best-sellers/#different)**: 59 brands with an idea or a look of their own
 - **[Classic and everyday](https://rakshit028.github.io/jewellery-best-sellers/#classic)**: 68 brands
@@ -8,7 +8,7 @@ The 20 best sellers from each of 155 Indian jewellery brands, in Shopify's own b
 
 **Open the site: https://rakshit028.github.io/jewellery-best-sellers/**
 
-- Every list was read from the brand's own Shopify store on 31 December 2026. Prices and stock don't update.
+- Every list was read from the brand's own Shopify store on 31 December 2026, and JewelsMars again on 2 January 2027. Prices and stock don't update.
 - Brands that couldn't be checked with Shopify aren't shown.
 - Every piece says what it is: earrings, a ring, a bracelet and so on. The name of the product decides, or its photo where the name doesn't say. Marked pieces are grouped by type.
 - Tap the star to mark a piece, and write a note next to it. A number such as 3.2 is read as yuan and shown in rupees, at the day's market rate or one you type in.

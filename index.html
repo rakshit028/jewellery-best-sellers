@@ -292,6 +292,9 @@ footer a{color:#ff9cc6}
 <p>Prices are the ones the site shows to anyone. A few add GST on top, or give a lower price after you sign up. Dynamic Jewelove names its pieces only by code, so the type was added.</p></article>
 <article><h3>What each piece is</h3>
 <p>The line above a name says what the piece is. It was read from the product’s name, and where the name doesn’t say, from its photo. A set goes with its main piece, so a necklace with earrings is a necklace.</p></article>
+<article><h3>Since when a piece is sold out</h3>
+<p>The sold-out pieces of JewelsMars show this. A store doesn’t say the day a piece ran out, but Shopify shows when each product last changed, and a sale counts as a change. So a piece that is sold out now was already sold out at that time, and maybe before it.</p>
+<p>Where two dates are shown, the public web archive Common Crawl has a copy of the store from 4 December 2026 with the piece still in stock. The pieces sold out since 1 January were in stock when this page read the store on 31 December. All of this was read on 2 January 2027.</p></article>
 <article><h3>Quantities and the total</h3>
 <p>A cost is the quantity times the China price in the note, turned into rupees at the rate at the top of the page. If two people wrote a price for the same piece, the lower one counts. A price such as 5-6 gives a total from and to.</p>
 <p>The total is for the goods alone. Shipping, customs duty and GST come on top.</p></article>
@@ -652,7 +655,7 @@ const today=()=>fetch('https://api.frankfurter.dev/v1/latest?base=CNY&symbols=IN
 
 const card=(b,p,i)=>{
   const [t,h,v,was,stock]=p;
-  return `<li data-k="${esc(key(b.s,h))}"><a href="${esc(b.u+'/products/'+h)}" target="_blank" rel="noopener" title="${esc(t)}"><span class="ph">${pic(b,p,i?360:800)}<b>${i+1}</b>${stock?'':'<em>Sold out</em>'}</span><span class="ty">${NAMES[p[5]]}</span><span class="t">${esc(t)}</span><span class="p">${v?rs(v):'Price on request'}${was?`<s><span class="v">was </span>${rs(was)}</s>`:''}</span>${b.e?.[i]?`<span class="u">${esc(b.e[i])}</span>`:''}</a><div class="my"><button type="button" class="mk" aria-pressed="false" aria-label="Mark ${esc(t)}"></button><button type="button" class="nt" aria-label="Add a China price or note to ${esc(t)}">¥ or note</button></div></li>`;
+  return `<li data-k="${esc(key(b.s,h))}"><a href="${esc(b.u+'/products/'+h)}" target="_blank" rel="noopener" title="${esc(t)}"><span class="ph">${pic(b,p,i?360:800)}<b>${i+1}</b>${stock?'':'<em>Sold out</em>'}</span><span class="ty">${NAMES[p[5]]}</span><span class="t">${esc(t)}</span><span class="p">${v?rs(v):'Price on request'}${was?`<s><span class="v">was </span>${rs(was)}</s>`:''}</span>${b.e?.[i]?`<span class="u">${esc(b.e[i])}</span>`:''}${b.z?.[i]?`<span class="u">${esc(b.z[i])}</span>`:''}</a><div class="my"><button type="button" class="mk" aria-pressed="false" aria-label="Mark ${esc(t)}"></button><button type="button" class="nt" aria-label="Add a China price or note to ${esc(t)}">¥ or note</button></div></li>`;
 };
 const tag=b=>b.w===1?'<span class="tag only">Wholesale only</span>':'<span class="tag">Also sells retail</span>';
 const brand=b=>{
@@ -912,8 +915,8 @@ const back=s=>{
   if(s?.ed)edit(...s.ed);
 };
 // marks.json is asked for afresh each time, so new marks show at once. Without it, the page still works.
-const V='0b393a8e',older=v=>{try{if(!v||v===V||sessionStorage.getItem('newest')===v)return false;sessionStorage.setItem('newest',v);location.reload();return true}catch{return false}};
-const boot=s=>Promise.all([fetch('products.json?v=7a2e593e').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),fetch('marks.json',{cache:'no-cache'}).then(r=>{const d=Date.parse(r.headers.get('date'))-Date.now();if(Math.abs(d)>120000)skew=d;return r.json()}).catch(()=>null)]).then(([d,marks])=>{if(older(marks?.v))return;start(d,marks);back(s)}).catch(()=>{$('list').innerHTML='<p class="none">The product list didn’t load. Please reload the page.</p>'});
+const V='f7c16d2d',older=v=>{try{if(!v||v===V||sessionStorage.getItem('newest')===v)return false;sessionStorage.setItem('newest',v);location.reload();return true}catch{return false}};
+const boot=s=>Promise.all([fetch('products.json?v=e62ed729').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),fetch('marks.json',{cache:'no-cache'}).then(r=>{const d=Date.parse(r.headers.get('date'))-Date.now();if(Math.abs(d)>120000)skew=d;return r.json()}).catch(()=>null)]).then(([d,marks])=>{if(older(marks?.v))return;start(d,marks);back(s)}).catch(()=>{$('list').innerHTML='<p class="none">The product list didn’t load. Please reload the page.</p>'});
 hot?.ready?hot.ready(boot):boot(hot?.data);
 }
 </script>

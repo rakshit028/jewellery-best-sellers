@@ -68,20 +68,20 @@ p{margin:0}a{color:var(--link);text-underline-offset:3px}
 </div></header>
 
 <style>
-.tools{position:sticky;top:0;z-index:5;display:flex;gap:10px;padding:10px max(16px,2.5vw,(100% - 1400px)/2);background:var(--bg);border-bottom:1px solid var(--line)}
+.tools{position:sticky;top:0;z-index:5;display:flex;gap:10px;padding:10px max(16px,2.5vw,(100% - 1560px)/2);background:var(--bg);border-bottom:1px solid var(--line)}
 .bar,.flt{display:flex;gap:10px;align-items:center}.bar{flex:1 1 440px}.flt{flex:none}
 .tools input[type=search],.tools select,.tools button,.tools label{height:44px;font:500 16px/1 Hind,"Noto Sans",system-ui,sans-serif;color:var(--ink);background:var(--tint);border:1px solid var(--line);border-radius:6px;padding:2px 12px 0}
 .tools input[type=search]{flex:1 1 200px;width:100%;appearance:none}
 .tools input::placeholder{color:var(--soft);opacity:1}
 .tools select{flex:0 1 auto;max-width:100%;text-overflow:ellipsis;appearance:none;padding-right:32px;background:linear-gradient(45deg,transparent 50%,var(--ink) 50%) calc(100% - 17px) 19px/6px 6px no-repeat,linear-gradient(-45deg,transparent 50%,var(--ink) 50%) calc(100% - 11px) 19px/6px 6px no-repeat,var(--tint);cursor:pointer}
-.tools option,.tools optgroup{background:var(--bg);color:var(--ink)}.bar select{flex:0 1 190px}#ca{width:150px}#li{width:168px}#ty{width:146px}#pr{width:134px}#my{width:166px}
-@media(min-width:1600px){#ca{width:186px}#li{width:206px}#ty{width:176px}#pr{width:146px}#my{width:172px}}
+.tools option,.tools optgroup{background:var(--bg);color:var(--ink)}.bar select{flex:0 1 190px}#ca{width:160px}#li{width:176px}#ty{width:160px}#pr{width:157px}#my{width:170px}
 .tools label{display:flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap}
 .tools input[type=checkbox]{width:20px;height:20px;margin:0 0 2px;accent-color:var(--rani)}
 .tools button,.none button{cursor:pointer;background:var(--ink);color:var(--bg);border-color:var(--ink)}
 output{font-weight:600;white-space:nowrap}
-@media(min-width:1440px) and (max-width:1599px){.bar{flex-basis:320px}.bar select{flex:none;width:152px}.tools input[type=search]{flex-basis:120px}.tools,.bar,.flt{gap:9px}}
-@media(max-width:1439px){.tools{display:contents}#ca{width:186px}#li{width:206px}#ty{width:176px}.bar{position:sticky;top:0;z-index:5;padding:8px var(--g);background:var(--bg);border-bottom:1px solid var(--line)}.flt{flex-wrap:wrap;padding:12px var(--g) 14px}.bar select{flex:0 1 38%}}
+@media(min-width:1440px){.bar{flex-basis:320px}.bar select{flex:none;width:158px}.tools input[type=search]{flex-basis:120px}.tools,.bar,.flt{gap:9px}}
+@media(min-width:1440px) and (max-width:1599px){.tools input[type=search],.tools select,.tools button,.tools label{font-size:15px;padding-inline:10px}.tools select{padding-right:28px}.tools,.bar,.flt{gap:8px}.bar select{width:140px}#ca{width:143px}#li{width:158px}#ty{width:138px}#pr{width:143px}#my{width:152px}}
+@media(max-width:1439px){.tools{display:contents}#ca{width:186px}#li{width:186px}#ty{width:176px}#pr{width:158px}.bar{position:sticky;top:0;z-index:5;padding:8px var(--g);background:var(--bg);border-bottom:1px solid var(--line)}.flt{flex-wrap:wrap;padding:12px var(--g) 14px}.bar select{flex:0 1 38%}}
 @media(max-width:480px){.bar select{flex:0 0 152px}.flt #ca{flex:1 1 100%}.flt select{flex:1 1 40%}}
 </style>
 <div class="tools">
@@ -91,7 +91,7 @@ output{font-weight:600;white-space:nowrap}
 </div>
 <div class="flt">
 <select id="ca" aria-label="Category"><option value="">All brands</option><option value="1">A little different</option><option value="0">Classic and everyday</option><option value="2">Wholesale</option><option value="2w">Wholesale only, no retail</option></select>
-<select id="li" aria-label="Best sellers or newest"><option value="">Best and newest</option><option value="b">Best sellers only</option><option value="n">Newest only</option><option value="7">Added since 27 December</option><option value="30">Added since 4 December</option></select>
+<select id="li" aria-label="Best sellers or newest"><option value="">Best and newest</option><option value="b">Best sellers only</option><option value="n">Newest only</option><option value="7">New since 27 Dec</option><option value="30">New since 4 Dec</option></select>
 <select id="ty" aria-label="Type of product"><option value="">All types</option></select>
 <select id="pr" aria-label="Price"><option value="">Any price</option><option value="0-500">Under ₹500</option><option value="500-1000">₹500 to ₹999</option><option value="1000-2000">₹1,000 to ₹1,999</option><option value="2000-1e9">₹2,000 and above</option></select>
 <select id="my" aria-label="Your marks and notes"><option value="">Marks and notes</option><option value="a">All marked</option><option value="m">Marked</option><option value="t">With a note</option><option value="y">China price</option></select>
@@ -706,7 +706,7 @@ const wholesale=(d,mine)=>{
   let g=0;
   const sites=mine.map(b=>`${b.b!==g?(g=b.b,`<tr class="by"><th colspan="5" scope="colgroup">${GROUPS[g]}</th></tr>`):''}<tr><td class="im">${pic(b,b.p[0],120)}</td><th scope="row" class="st"><a href="#${esc(b.s)}">${esc(b.n)}</a>${tag(b)}</th><td class="wt">${esc(b.d)}</td><td class="mo">${esc(b.o)}</td><td class="nm">${b.m?`<small>Middle price</small>${rs(Math.round(b.m))}`:'Not shown'}</td></tr>`).join('');
   const also=ALSO.map(([s,t])=>{const b=d.find(x=>x.s===s);return `<a href="#${s}">${esc(b.n)}</a>${t?` (${t})`:''}`});
-  return `<div class="wh"><div><h3>What sells most in wholesale</h3><p>This comes from the ${all.length} best sellers of the ${only.length} wholesale-only sites.</p>
+  return `<div class="wh" id="sites"><div><h3>What sells most in wholesale</h3><p>This comes from the ${all.length} best sellers of the ${only.length} wholesale-only sites.</p>
 <p><b>A gold-tone heart pendant is No.&nbsp;1 on three of them:</b> ₹39 at everstyle B2B, ₹50 at Shuma Jewellers and ₹80 at Pawan Ratna.</p>
 <p><b>Flowers are the most common shape.</b> Counted by eye, 48 pieces have them, with tulips, roses and lotuses among them. Hearts and birds are on 15 each, bows and leaves on 10 each, and clovers on 8.</p>
 <p><b>Korean and anti-tarnish pieces lead on 7 of the 13 sites.</b> Three others sell mostly oxidised, enamel or coloured-stone earrings. The last three sell necklace sets, bangles and diamond-look pieces.</p>
@@ -909,10 +909,10 @@ const drawn=e=>{
   setTimeout(()=>{for(const p of now)p.style.contentVisibility=''},400);
 };
 const seek=(e,o)=>{drawn(e);e.scrollIntoView(o)};
-// A place is the first piece on the screen and how far down it is, and the pixels from the top of the page in case that piece isn't there.
+// A place is the first piece on the screen, or else the first shop, and how far down it is. The pixels from the top of the page are there in case it's gone.
 const place=()=>{
-  for(const y of[110,170,230,290]){const e=document.elementFromPoint(innerWidth*.4,y)?.closest('#list li[data-k]');if(e)return[e.dataset.k,e.getBoundingClientRect().top,+!!e.closest('.new'),scrollY]}
-  return['',0,0,scrollY];
+  const at=q=>{for(let y=110;y<innerHeight;y+=60){const e=document.elementFromPoint(innerWidth*.4,y)?.closest(q);if(e)return e}},e=at('#list li[data-k]')||at('#list>[id]');
+  return e?[e.dataset.k||e.id,e.getBoundingClientRect().top,+!!e.closest('.new'),scrollY]:['',0,0,scrollY];
 };
 const land=([k,top,n,y])=>{const e=n&&TWIN.get(k)||CARD.get(k)||document.getElementById(k);if(e?.offsetParent){drawn(e);scrollBy(0,e.getBoundingClientRect().top-top)}else if(y)scrollTo(0,y)};
 const show=id=>{
@@ -924,13 +924,17 @@ const show=id=>{
 };
 const jump=()=>{const h=location.hash;if(!h.startsWith('#m='))show(h.slice(1));else given(h.slice(3))};
 
+// The first thing that is shown: a message, or else the first heading, shop or group.
+const results=()=>[$('di'),$('none')].find(e=>!e.hidden)||[...$('list').children].find(e=>!e.hidden)||$('list');
 // The results come right under the search box, also when it was typed at the top of the page. This waits for the browser, which first scrolls to the letter just typed.
-$('q').addEventListener('input',()=>{apply();if($('q').value.trim())requestAnimationFrame(()=>([$('di'),$('none')].find(e=>!e.hidden)||[...$('list').children].find(e=>!e.hidden))?.scrollIntoView())});
+$('q').addEventListener('input',()=>{apply();if($('q').value.trim())requestAnimationFrame(()=>results().scrollIntoView())});
 for(const e of[$('list'),$('od')]){
   e.addEventListener('input',type);e.addEventListener('focusout',store);
   e.addEventListener('keydown',e=>{if(e.key!=='Enter'||!e.target.matches('#q0,.qt input'))return;e.preventDefault();store();const a=[...$('list').querySelectorAll('.kd:not([hidden]) .qt input')],n=a[a.indexOf(e.target)+1];n&&e.target.id!=='q0'?n.focus():e.target.blur()});
 }
-for(const i of['ca','li','ty','pr','my','st'])$(i).addEventListener('change',apply);
+// A filter chosen from further down goes to its first result. Taking one off keeps the piece on the screen where it is.
+const inside=(f,top)=>{const deep=$('list').getBoundingClientRect().top<0,at=place();f();if(deep)top?top().scrollIntoView():land(at)};
+for(const i of['ca','li','ty','pr','my','st'])$(i).addEventListener('change',e=>inside(apply,(i==='st'?e.target.checked:e.target.value)&&(()=>i==='my'?$('pb'):results())));
 $('list').addEventListener('click',e=>{
   const b=e.target.closest('.my button');if(!b)return;const k=b.closest('li').dataset.k;
   if(b.className==='mk'){const v=M.get(k)||{};change(k,{...v,m:!v.m})}else edit(k,undefined,b.closest('li'));
@@ -949,7 +953,7 @@ $('tq').addEventListener('click',()=>{$('ts').hidden=true});
 new IntersectionObserver(e=>{inview=e[e.length-1].isIntersecting;form()}).observe($('lf'));
 // Another tab of this browser saved something.
 addEventListener('storage',e=>{if(e.key===LS){if(pull())mix();showRate()}else if(e.key===LS+'-qty'){if(pullQ())mix()}else if(e.key===LS+'-me'){ME=kept('-me');mix();state()}});
-$('x').addEventListener('click',clear);$('x2').addEventListener('click',clear);
+$('x').addEventListener('click',()=>inside(clear));$('x2').addEventListener('click',clear);
 // Each brand has its own link, such as #rubans.
 const visit=id=>{if(location.hash.slice(1)===id)show(id);else location.hash=id};
 $('go').addEventListener('change',e=>{const id=e.target.value;e.target.value='';if(id)visit(id)});
@@ -970,7 +974,7 @@ const back=s=>{
   if(s?.ed)edit(...s.ed);
 };
 // marks.json is asked for afresh each time, so new marks show at once. Without it, the page still works.
-const V='1c7bfedc',older=v=>{try{if(!v||v===V||sessionStorage.getItem('newest')===v)return false;sessionStorage.setItem('newest',v);location.reload();return true}catch{return false}};
+const V='89adc39d',older=v=>{try{if(!v||v===V||sessionStorage.getItem('newest')===v)return false;sessionStorage.setItem('newest',v);location.reload();return true}catch{return false}};
 const boot=s=>Promise.all([fetch('products.json?v=4f27922e').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),fetch('marks.json',{cache:'no-cache'}).then(r=>{const d=Date.parse(r.headers.get('date'))-Date.now();if(Math.abs(d)>120000)skew=d;return r.json()}).catch(()=>null)]).then(([d,marks])=>{if(older(marks?.v))return;start(d,marks);back(s)}).catch(()=>{$('list').innerHTML='<p class="none">The product list didn’t load. Please reload the page.</p>'});
 hot?.ready?hot.ready(boot):boot(hot?.data);
 }

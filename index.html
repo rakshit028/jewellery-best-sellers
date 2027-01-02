@@ -539,14 +539,14 @@ const news=(d,was)=>{
   const a=[...p].filter(([k,v])=>{const o=was?.get(k);return CARD.has(k)&&full(v)&&(v.m&&!o?.m||v.t&&v.t!==o?.t)});if(!a.length)return;
   if(a.length>1)return tell(was?`${d.n} marked ${a.length} more pieces`:`${d.n} is live with ${many(a.length,'marked piece')}`,()=>only('p:'+id)),true;
   const [k,v]=a[0],li=CARD.get(k),y=v.t&&yuan(v.t),rest=y?(sum(y)+' '+y.rest).trim():v.t,name=li.querySelector('.t').textContent;
-  tell(v.m&&!was?.get(k)?.m?`${d.n} starred ${name}${rest?': '+rest:''}`:`${d.n} on ${name}: ${rest}`,()=>{if(li.hidden||li.closest('section')?.hidden)clear();li.scrollIntoView({block:'center'})});
+  tell(v.m&&!was?.get(k)?.m?`${d.n} starred ${name}${rest?': '+rest:''}`:`${d.n} on ${name}: ${rest}`,()=>{if(li.hidden||li.closest('section')?.hidden)clear();seek(li,{block:'center'})});
   return true;
 };
 // The same for quantities. "had" is what they were before.
 const counted=(d,had)=>{
   if(ME&&low(d.n)===low(ME.n)||Date.now()-T0<6000)return;
   const a=[...d.q].filter(([k,o])=>WHEN.get(k)===o&&(had.get(k)??null)!==o.q&&(k==='*'||CARD.has(k))),all=a.find(([k])=>k==='*');if(!a.length)return;
-  const see=k=>()=>{if(!sorted||k!=='*'&&!CARD.get(k).closest('.kd'))marked();(k==='*'?$('od'):CARD.get(k)).scrollIntoView({block:'center'})},say=q=>q===null?'no quantity':`${q.toLocaleString('en-IN')} pcs`;
+  const see=k=>()=>{if(!sorted||k!=='*'&&!CARD.get(k).closest('.kd'))marked();seek(k==='*'?$('od'):CARD.get(k),{block:'center'})},say=q=>q===null?'no quantity':`${q.toLocaleString('en-IN')} pcs`;
   if(all)tell(`${d.n}: ${say(all[1].q)} of each piece`,see('*'));
   else if(a.length>1)tell(`${d.n} changed ${a.length} quantities`,see('*'));
   else tell(`${d.n}: ${say(a[0][1].q)} of ${CARD.get(a[0][0]).querySelector('.t').textContent}`,see(a[0][0]));
@@ -757,6 +757,11 @@ const start=(d,marks)=>{
   $('go').insertAdjacentHTML('beforeend',CATS.map(([y,,name])=>`<optgroup label="${name}">${d.filter(b=>b.y===y).sort((a,b)=>a.n.localeCompare(b.n)).map(b=>`<option value="${esc(b.s)}">${esc(b.n)}</option>`).join('')}</optgroup>`).join(''));
   showRate();connect();today();
   jump();
+  if(/reload|back/.test(performance.getEntriesByType('navigation')[0]?.type))try{
+    // Once more when the live marks are in, because the marked page grows then. Not if the reader has moved on.
+    const a=JSON.parse(sessionStorage.getItem('at'));
+    if(a){let still=true;for(const t of['wheel','touchstart','pointerdown','keydown'])addEventListener(t,()=>{still=false},{once:true,passive:true});land(a);setTimeout(()=>{if(still)land(a)},1200)}
+  }catch{}
 };
 
 // With a marks filter on, the pieces leave their brands and stand in one group for each type: earrings with earrings, rings with rings. They go back when the filter goes.
@@ -897,12 +902,25 @@ const apply=()=>{
   $('n').textContent=on||cat||L?`${count.toLocaleString('en-IN')} from ${brands} ${brands===1?'brand':'brands'}`:`${count.toLocaleString('en-IN')} products`;
 };
 const clear=()=>{$('q').value='';$('ca').value='';$('li').value='';$('ty').value='';$('pr').value='';$('my').value='';$('st').checked=false;apply()};
+// A shop that isn't drawn yet has only a guessed height. So a place and what is just above it are drawn first, and then the page goes there.
+const drawn=e=>{
+  const now=[],own=e.closest('#list>*');let h=0;
+  for(let p=own;p&&h<innerHeight*3;p=p.previousElementSibling){if(p.tagName==='SECTION'&&!p.hidden){p.style.contentVisibility='visible';now.push(p)}if(p!==own)h+=p.offsetHeight}
+  setTimeout(()=>{for(const p of now)p.style.contentVisibility=''},400);
+};
+const seek=(e,o)=>{drawn(e);e.scrollIntoView(o)};
+// A place is the first piece on the screen and how far down it is, and the pixels from the top of the page in case that piece isn't there.
+const place=()=>{
+  for(const y of[110,170,230,290]){const e=document.elementFromPoint(innerWidth*.4,y)?.closest('#list li[data-k]');if(e)return[e.dataset.k,e.getBoundingClientRect().top,+!!e.closest('.new'),scrollY]}
+  return['',0,0,scrollY];
+};
+const land=([k,top,n,y])=>{const e=n&&TWIN.get(k)||CARD.get(k)||document.getElementById(k);if(e?.offsetParent){drawn(e);scrollBy(0,e.getBoundingClientRect().top-top)}else if(y)scrollTo(0,y)};
 const show=id=>{
   if(id==='marked'&&keys().some(k=>has(k,'a')))return marked();
   if(id==='newest'){clear();$('li').value='n';apply();$('list').scrollIntoView();return}
   const c=CATS.find(c=>c[1]===id);
-  if(c){clear();$('ca').value=c[0];apply();$(id).scrollIntoView();return}
-  const e=id&&document.getElementById(id);if(!e||e.tagName!=='SECTION')return;if(e.hidden)clear();e.scrollIntoView();
+  if(c){clear();$('ca').value=c[0];apply();seek($(id));return}
+  const e=id&&document.getElementById(id);if(!e||e.tagName!=='SECTION')return;if(e.hidden)clear();seek(e);
 };
 const jump=()=>{const h=location.hash;if(!h.startsWith('#m='))show(h.slice(1));else given(h.slice(3))};
 
@@ -940,16 +958,19 @@ $('wall').addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.pre
 document.addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.remove()},true);
 $('list').addEventListener('click',e=>{const a=e.target.closest('.wh a');if(a){e.preventDefault();visit(a.getAttribute('href').slice(1))}});
 addEventListener('hashchange',jump);
+// A reload comes back to the same piece. The browser itself counts only pixels from the top, and those differ a little each time.
+try{history.scrollRestoration='manual'}catch{}
+addEventListener('pagehide',()=>{if(CARD.size)try{sessionStorage.setItem('at',JSON.stringify(place()))}catch{}});
 
 const hot=window.claude?.hot,F=['q','ca','ty','pr','my','li'];
-hot?.snapshot?.(()=>{const e=document.elementFromPoint(innerWidth/2,90)?.closest('section');return{f:F.map(i=>$(i).value),st:$('st').checked,at:e&&[e.id,e.getBoundingClientRect().top],ed:cur&&[cur.k,cur.f.value]}});
+hot?.snapshot?.(()=>{return{f:F.map(i=>$(i).value),st:$('st').checked,at:place(),ed:cur&&[cur.k,cur.f.value]}});
 const back=s=>{
   if(s?.f){F.forEach((id,i)=>{$(id).value=s.f[i]??''});$('st').checked=!!s.st;apply()}
-  if(s?.at){const e=document.getElementById(s.at[0]);if(e)scrollBy(0,e.getBoundingClientRect().top-s.at[1])}
+  if(s?.at)land(s.at);
   if(s?.ed)edit(...s.ed);
 };
 // marks.json is asked for afresh each time, so new marks show at once. Without it, the page still works.
-const V='658cf0be',older=v=>{try{if(!v||v===V||sessionStorage.getItem('newest')===v)return false;sessionStorage.setItem('newest',v);location.reload();return true}catch{return false}};
+const V='1c7bfedc',older=v=>{try{if(!v||v===V||sessionStorage.getItem('newest')===v)return false;sessionStorage.setItem('newest',v);location.reload();return true}catch{return false}};
 const boot=s=>Promise.all([fetch('products.json?v=4f27922e').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),fetch('marks.json',{cache:'no-cache'}).then(r=>{const d=Date.parse(r.headers.get('date'))-Date.now();if(Math.abs(d)>120000)skew=d;return r.json()}).catch(()=>null)]).then(([d,marks])=>{if(older(marks?.v))return;start(d,marks);back(s)}).catch(()=>{$('list').innerHTML='<p class="none">The product list didn’t load. Please reload the page.</p>'});
 hot?.ready?hot.ready(boot):boot(hot?.data);
 }

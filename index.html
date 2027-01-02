@@ -74,14 +74,14 @@ p{margin:0}a{color:var(--link);text-underline-offset:3px}
 .tools input[type=search]{flex:1 1 200px;width:100%;appearance:none}
 .tools input::placeholder{color:var(--soft);opacity:1}
 .tools select{flex:0 1 auto;max-width:100%;text-overflow:ellipsis;appearance:none;padding-right:32px;background:linear-gradient(45deg,transparent 50%,var(--ink) 50%) calc(100% - 17px) 19px/6px 6px no-repeat,linear-gradient(-45deg,transparent 50%,var(--ink) 50%) calc(100% - 11px) 19px/6px 6px no-repeat,var(--tint);cursor:pointer}
-.tools option,.tools optgroup{background:var(--bg);color:var(--ink)}.bar select{flex:0 1 190px}#ca{width:160px}#li{width:176px}#ty{width:160px}#pr{width:157px}#my{width:170px}
+.tools option,.tools optgroup{background:var(--bg);color:var(--ink)}.bar select{flex:0 1 190px}#ca{width:160px}#li{width:176px}#ty{width:160px}#pr{width:146px}#my{width:170px}
 .tools label{display:flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap}
 .tools input[type=checkbox]{width:20px;height:20px;margin:0 0 2px;accent-color:var(--rani)}
 .tools button,.none button{cursor:pointer;background:var(--ink);color:var(--bg);border-color:var(--ink)}
 output{font-weight:600;white-space:nowrap}
 @media(min-width:1440px){.bar{flex-basis:320px}.bar select{flex:none;width:158px}.tools input[type=search]{flex-basis:120px}.tools,.bar,.flt{gap:9px}}
-@media(min-width:1440px) and (max-width:1599px){.tools input[type=search],.tools select,.tools button,.tools label{font-size:15px;padding-inline:10px}.tools select{padding-right:28px}.tools,.bar,.flt{gap:8px}.bar select{width:140px}#ca{width:143px}#li{width:158px}#ty{width:138px}#pr{width:143px}#my{width:152px}}
-@media(max-width:1439px){.tools{display:contents}#ca{width:186px}#li{width:186px}#ty{width:176px}#pr{width:158px}.bar{position:sticky;top:0;z-index:5;padding:8px var(--g);background:var(--bg);border-bottom:1px solid var(--line)}.flt{flex-wrap:wrap;padding:12px var(--g) 14px}.bar select{flex:0 1 38%}}
+@media(min-width:1440px) and (max-width:1599px){.tools input[type=search],.tools select,.tools button,.tools label{font-size:15px;padding-inline:10px}.tools select{padding-right:28px}.tools,.bar,.flt{gap:8px}.bar select{width:140px}#ca{width:140px}#li{width:158px}#ty{width:138px}#pr{width:128px}#my{width:152px}}
+@media(max-width:1439px){.tools{display:contents}#ca{width:186px}#li{width:186px}#ty{width:176px}#pr{width:146px}.bar{position:sticky;top:0;z-index:5;padding:8px var(--g);background:var(--bg);border-bottom:1px solid var(--line)}.flt{flex-wrap:wrap;padding:12px var(--g) 14px}.bar select{flex:0 1 38%}}
 @media(max-width:480px){.bar select{flex:0 0 152px}.flt #ca{flex:1 1 100%}.flt select{flex:1 1 40%}}
 </style>
 <div class="tools">
@@ -93,7 +93,7 @@ output{font-weight:600;white-space:nowrap}
 <select id="ca" aria-label="Category"><option value="">All brands</option><option value="1">A little different</option><option value="0">Classic and everyday</option><option value="2">Wholesale</option><option value="2w">Wholesale only, no retail</option></select>
 <select id="li" aria-label="Best sellers or newest"><option value="">Best and newest</option><option value="b">Best sellers only</option><option value="n">Newest only</option><option value="7">New since 27 Dec</option><option value="30">New since 4 Dec</option></select>
 <select id="ty" aria-label="Type of product"><option value="">All types</option></select>
-<select id="pr" aria-label="Price"><option value="">Any price</option><option value="0-500">Under ₹500</option><option value="500-1000">₹500 to ₹999</option><option value="1000-2000">₹1,000 to ₹1,999</option><option value="2000-1e9">₹2,000 and above</option></select>
+<select id="pr" aria-label="Price"><option value="">Any price</option><option value="0-500">Under ₹500</option><option value="500-1000">₹500–999</option><option value="1000-2000">₹1,000–1,999</option><option value="2000-1e9">₹2,000+</option></select>
 <select id="my" aria-label="Your marks and notes"><option value="">Marks and notes</option><option value="a">All marked</option><option value="m">Marked</option><option value="t">With a note</option><option value="y">China price</option></select>
 <label><input id="st" type="checkbox">In stock</label>
 <button id="x" type="button" hidden>Clear</button>
@@ -974,7 +974,7 @@ const back=s=>{
   if(s?.ed)edit(...s.ed);
 };
 // marks.json is asked for afresh each time, so new marks show at once. Without it, the page still works.
-const V='89adc39d',older=v=>{try{if(!v||v===V||sessionStorage.getItem('newest')===v)return false;sessionStorage.setItem('newest',v);location.reload();return true}catch{return false}};
+const V='080e1b46',older=v=>{try{if(!v||v===V||sessionStorage.getItem('newest')===v)return false;sessionStorage.setItem('newest',v);location.reload();return true}catch{return false}};
 const boot=s=>Promise.all([fetch('products.json?v=4f27922e').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),fetch('marks.json',{cache:'no-cache'}).then(r=>{const d=Date.parse(r.headers.get('date'))-Date.now();if(Math.abs(d)>120000)skew=d;return r.json()}).catch(()=>null)]).then(([d,marks])=>{if(older(marks?.v))return;start(d,marks);back(s)}).catch(()=>{$('list').innerHTML='<p class="none">The product list didn’t load. Please reload the page.</p>'});
 hot?.ready?hot.ready(boot):boot(hot?.data);
 }
